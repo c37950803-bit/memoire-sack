@@ -1,0 +1,11 @@
+# Forcer la détection du LaTeX dans la barre des langages GitHub
+*.tex linguist-detectable=true linguist-language=TeX
+
+# Fichiers binaires : ne pas compter dans les statistiques de langage
+*.rar linguist-vendored
+*.png linguist-vendored
+*.jpg linguist-vendored
+*.jpeg linguist-vendored
+*.pdf linguist-vendored
+*.docx linguist-vendored
+*.pptx linguist-vendored
