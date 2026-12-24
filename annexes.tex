@@ -1,0 +1,197 @@
+% ============================================================
+% ANNEXES.TEX — Annexes de la Partie II
+% ============================================================
+% Ce fichier contient les 4 annexes et les références
+% bibliographiques de la Partie II.
+% ============================================================
+
+% ============================================================
+% ANNEXES ET RÉFÉRENCES BIBLIOGRAPHIQUES
+% ============================================================
+
+\thispagestyle{plain}
+\refstepcounter{annexe}
+\addcontentsline{loa}{annexe}{\protect\numberline{\theannexe}Diagramme de production de l'huile essentielle de clou de girofle}
+\begin{center}
+    {\bfseries\fontsize{14}{16}\selectfont ANNEXE I : DIAGRAMME DE PRODUCTION DE L'HUILE ESSENTIELLE DE CLOU DE GIROFLE}
+\end{center}
+
+\begin{center}
+\resizebox{0.78\textwidth}{!}{%
+\begin{tikzpicture}[node distance=1.5cm, auto]
+    \tikzstyle{process} = [rectangle, draw, minimum width=4.5cm, minimum height=0.9cm, text centered, draw=black, fill=white]
+    \tikzstyle{ingredient} = [ellipse, draw, minimum width=3.2cm, minimum height=1cm, text centered, draw=black, fill=white, line width=1.2pt]
+    \tikzstyle{secondary} = [ellipse, draw, dashed, minimum width=2.6cm, minimum height=0.8cm, text centered, draw=black, fill=white]
+    \tikzstyle{arrow} = [thick,->,>=stealth]
+
+    \node (clou) [ingredient] {Clou de girofle};
+    \node (distil) [process, below=of clou] {Hydrodistillation};
+    \node (eau) [secondary, left=of distil] {Eau distillée};
+    \node (hydrolat) [secondary, right=of distil] {Hydrolat};
+    \node (decant) [process, below=of distil] {Décantation};
+    \node (huile) [ingredient, below=of decant] {Huile essentielle};
+
+    \draw [arrow] (clou) -- (distil);
+    \draw [arrow] (eau) -- (distil);
+    \draw [arrow] (distil) -- (hydrolat);
+    \draw [arrow] (distil) -- (decant);
+    \draw [arrow] (decant) -- (huile);
+\end{tikzpicture}%
+}
+\end{center}
+
+\newpage
+\thispagestyle{plain}
+\refstepcounter{annexe}
+\addcontentsline{loa}{annexe}{\protect\numberline{\theannexe}Diagramme de production du milieu de culture PDA}
+\begin{center}
+    {\bfseries\fontsize{14}{16}\selectfont ANNEXE II : DIAGRAMME DE PRODUCTION DU MILIEU DE CULTURE PDA}
+\end{center}
+
+\begin{center}
+\resizebox{0.72\textwidth}{!}{%
+\begin{tikzpicture}[node distance=1.2cm, auto]
+    \tikzstyle{process} = [rectangle, draw, minimum width=4.5cm, minimum height=0.9cm, text centered, draw=black, fill=white]
+    \tikzstyle{ingredient} = [ellipse, draw, minimum width=3.2cm, minimum height=1cm, text centered, draw=black, fill=white, line width=1.2pt]
+    \tikzstyle{secondary} = [ellipse, draw, dashed, minimum width=2.6cm, minimum height=0.8cm, text centered, draw=black, fill=white]
+    \tikzstyle{arrow} = [thick,->,>=stealth]
+
+    \node (patate) [ingredient] {Pomme de terre};
+    \node (decoct) [process, below=of patate] {Décoction};
+    \node (eau) [secondary, left=of decoct] {Eau distillée};
+    \node (filtr) [process, below=of decoct] {Filtration};
+    \node (rebuts) [secondary, right=of filtr] {Rebuts de chair};
+    \node (infuse) [ingredient, below=of filtr] {Infusé};
+    \node (melange) [process, below=of infuse] {Mélange / Ajustement};
+    \node (glucose) [secondary, left=of melange] {Glucose et Agar};
+    \node (steril) [process, below=of melange] {Stérilisation};
+    \node (pda) [ingredient, below=of steril] {Milieu PDA (liquide)};
+
+    \draw [arrow] (patate) -- (decoct);
+    \draw [arrow] (eau) -- (decoct);
+    \draw [arrow] (decoct) -- (filtr);
+    \draw [arrow] (filtr) -- (rebuts);
+    \draw [arrow] (filtr) -- (infuse);
+    \draw [arrow] (infuse) -- (melange);
+    \draw [arrow] (glucose) -- (melange);
+    \draw [arrow] (melange) -- (steril);
+    \draw [arrow] (steril) -- (pda);
+\end{tikzpicture}%
+}
+\end{center}
+
+\newpage
+\thispagestyle{plain}
+\refstepcounter{annexe}
+\addcontentsline{loa}{annexe}{\protect\numberline{\theannexe}Diagramme de production du milieu de culture CEA}
+\begin{center}
+    {\bfseries\fontsize{14}{16}\selectfont ANNEXE III : DIAGRAMME DE PRODUCTION DU MILIEU DE CULTURE CEA}
+\end{center}
+
+\begin{center}
+\resizebox{0.72\textwidth}{!}{%
+\begin{tikzpicture}[node distance=1.1cm, auto]
+    \tikzstyle{process} = [rectangle, draw, minimum width=4.5cm, minimum height=0.8cm, text centered, draw=black, fill=white]
+    \tikzstyle{ingredient} = [ellipse, draw, minimum width=3.2cm, minimum height=1cm, text centered, draw=black, fill=white, line width=1.2pt]
+    \tikzstyle{secondary} = [ellipse, draw, dashed, minimum width=2.6cm, minimum height=0.8cm, text centered, draw=black, fill=white]
+    \tikzstyle{arrow} = [thick,->,>=stealth]
+
+    \node (coco) [ingredient] {Noix de coco};
+    \node (broyage) [process, below=of coco] {Broyage};
+    \node (eau) [secondary, left=of broyage] {Eau distillée};
+    \node (ebull) [process, below=of broyage] {Ébullition};
+    \node (filtr) [process, below=of ebull] {Filtration};
+    \node (tourteau) [secondary, right=of filtr] {Tourteau épuisé};
+    \node (extrait) [ingredient, below=of filtr] {Extrait aqueux};
+    \node (melange) [process, below=of extrait] {Mélange / Ajustement};
+    \node (agar) [secondary, left=of melange] {Agar};
+    \node (steril) [process, below=of melange] {Stérilisation};
+    \node (cea) [ingredient, below=of steril] {Milieu CEA (liquide)};
+
+    \draw [arrow] (coco) -- (broyage);
+    \draw [arrow] (eau) -- (broyage);
+    \draw [arrow] (broyage) -- (ebull);
+    \draw [arrow] (ebull) -- (filtr);
+    \draw [arrow] (filtr) -- (tourteau);
+    \draw [arrow] (filtr) -- (extrait);
+    \draw [arrow] (extrait) -- (melange);
+    \draw [arrow] (agar) -- (melange);
+    \draw [arrow] (melange) -- (steril);
+    \draw [arrow] (steril) -- (cea);
+\end{tikzpicture}%
+}
+\end{center}
+
+\newpage
+\thispagestyle{plain}
+% ============================================================
+% ANNEXE IV — PDF externe fourni par l'utilisateur
+% ============================================================
+% Incrémentation du compteur annexe pour la numérotation
+\refstepcounter{annexe}
+% Ajout dans la liste des annexes avec le format tocloft
+\addcontentsline{loa}{annexe}{\protect\numberline{\theannexe}Document externe}
+% Le fichier PDF contient déjà son propre titre : « ANNEXE IV ».
+\includepdf[
+    pages={1},
+    pagecommand={\thispagestyle{plain}},
+    width=\textwidth
+]{annexe4.pdf}
+
+\newpage
+\chapter*{RÉFÉRENCES BIBLIOGRAPHIQUES}
+\addcontentsline{toc}{chapter}{RÉFÉRENCES BIBLIOGRAPHIQUES}
+
+{%
+\normalsize
+\begin{itemize}
+    \item Abdel-Naeem, H. H. S., Sallam, K. I., \& Malak, N. M. L. (2021). Improvement of the microbial quality, antioxidant activity, phenolic and flavonoid contents, and shelf life of smoked herring (Clupea harengus) during frozen storage by using chitosan edible coating. Food Control, 130, 108317. DOI: 10.1016/j.foodcont.2021.108317
+    \item Achar, P. N., Quyen, P., Adukwu, E. C., Sharma, A., Msimanga, H. Z., Nagaraja, H., \& Sreenivasa, M. Y. (2020). Investigation of the Antifungal and Anti-Aflatoxigenic Potential of Plant-Based Essential Oils against Aspergillus flavus in Peanuts. Journal of Fungi, 6(4), 383. DOI: 10.3390/jof6040383
+    \item Adeyeye, S. A. O., Oyewole, O. B., Obadina, A. O., \& Omemu, A. M. (2015). Influence of smoking method on quality of traditional smoked Bonga shad (Ethmalosa frimbriata) fish from Lagos State, Nigeria. African Journal of Food Science, 9(4), 200-207. DOI: 10.5897/ajfs2014.1250
+    \item Alma, M. H., Ertaş, M., Nitz, S., \& Kollmannsberger, H. (2007). Chemical composition and content of essential oil from the bud of cultivated Turkish clove (Syzygium aromaticum L.). BioResources, 2(2), 265-269. DOI: 10.15376/biores.2.2.265-269
+    \item Bakkali, F., Averbeck, S., Averbeck, D., \& Idaomar, M. (2008). Biological effects of essential oils -- a review. Food and Chemical Toxicology, 46(2), 446--475. DOI: 10.1016/j.fct.2007.09.106
+    \item Bullerman, L. B., Lieu, F. Y., \& Seier, S. A. (1977). Inhibition of Growth and Aflatoxin Production by Cinnamon and Clove Oils. Cinnamic Aldehyde and Eugenol. Journal of Food Science, 42(4), 1107--1109. DOI: 10.1111/j.1365-2621.1977.tb12677.x
+    \item Chaieb, K., Hajlaoui, H., Zmantar, T., Kahla-Nakbi, A. B., Rouabhia, M., Mahdouani, K., et al. (2007). The chemical composition and biological activity of clove essential oil, Eugenia caryophyllata (Syzygium aromaticum L. Myrtaceae): a short review. Phytother Res., 21(6), 501-506. DOI: 10.1002/ptr.2124
+    \item Chee, H. Y., \& Lee, M. H. (2007). Antifungal Activity of Clove Essential Oil and its Volatile Vapour Against Dermatophytic Fungi. Mycobiology, 35(4), 241. DOI: 10.4489/myco.2007.35.4.241
+    \item Dyer, S. K., \& McCammon, S. (1994). Detection of toxigenic isolates of Aspergillus flavus and related species on coconut cream agar. Journal of Applied Bacteriology, 76(1), 75--83. DOI: 10.1111/j.1365-2672.1994.tb04418.x
+    \item Emir Çoban, Ö., Patir, B., \& Yilmaz, Ö. (2014). Protective effect of essential oils on the shelf life of smoked and vacuum packed rainbow trout (Oncorhynchus mykiss W.1792) fillets. Journal of Food Science and Technology, 51(10), 2741--2747. DOI: 10.1007/s13197-012-0795-8
+    \item Espinel-Ingroff, A., et al. (2002). Testing conditions for determination of minimum fungicidal concentrations of new and established antifungal agents for Aspergillus spp.: NCCLS collaborative study. Journal of Clinical Microbiology, 40(9), 3204--3208. DOI: 10.1128/jcm.40.9.3204-3208.2002
+    \item Espinel-Ingroff, A., et al. (2010). Wild-type MIC distributions and epidemiological cutoff values for the triazoles and six Aspergillus spp. for the CLSI broth microdilution method (M38-A2 document). Journal of Clinical Microbiology, 48(9), 3251--3257. DOI: 10.1128/jcm.00536-10
+    \item Espinel-Ingroff, A., et al. (2011). Wild-type MIC distributions and epidemiological cutoff values for amphotericin B and Aspergillus spp. for the CLSI broth microdilution method (M38-A2 document). Antimicrobial Agents and Chemotherapy, 55(11), 5150--5154. DOI: 10.1128/aac.00686-11
+    \item Fasoyiro, S. B. (2014). The value and utilization of spice plants in tropical Africa. J Agric Food Inf., 15(2), 105-120. DOI: 10.1080/10496505.2014.888945
+    \item Gonçalves, S. S., Stchigel, A. M., Cano, J. F., Godoy-Martinez, P., Colombo, A. L., \& Guarro, J. (2013). In vitro antifungal susceptibility of clinically relevant species belonging to Aspergillus section Flavi. Antimicrobial Agents and Chemotherapy, 57(4), 1944--1947. DOI: 10.1128/aac.01902-12
+    \item Haro-González, J. N., Castillo-Herrera, G. A., Martínez-Velázquez, M., \& Espinosa-Andrews, H. (2021). Clove essential oil (Syzygium aromaticum L. Myrtaceae): extraction, chemical composition, food applications, and essential bioactivity for human health. Molecules, 26(21), 6387. DOI: 10.3390/molecules26216387
+    \item Hasan, M., Khaldun, I., Zatya, I., Rusman, R., \& Nasir, M. (2022). Facile fabrication and characterization of an economical active packaging film based on corn starch--chitosan biocomposites incorporated with clove oil. Journal of Food Measurement and Characterization, 17(1), 306-316. DOI: 10.1007/s11694-022-01616-7
+    \item Hussain, Md. A., Sumon, T. A., Mazumder, S. K., et al. (2021). Essential oils and chitosan as alternatives to chemical preservatives for fish and fisheries products: A review. Food Control, 129, 108244. DOI: 10.1016/j.foodcont.2021.108244
+    \item Jairoce, C. F., Teixeira, C. M., Nunes, C. F. P., Nunes, A. M., Pereira, C. M. P., \& Garcia, F. R. M. (2016). Insecticide activity of clove essential oil on bean weevil and maize weevil. Revista Brasileira de Engenharia Agrícola e Ambiental, 20(1), 72-77. DOI: 10.1590/1807-1929/agriambi.v20n1p72-77
+    \item Jayashree, T., \& Subramanyam, C. (1999). Antiaflatoxigenic activity of eugenol is due to inhibition of lipid peroxidation. Letters in Applied Microbiology, 28(3), 179--183. DOI: 10.1046/j.1365-2672.1999.00512.x
+    \item Jirovetz, L., Buchbauer, G., Stoilova, I., Stoyanova, A., Krastanov, A., \& Schmidt, E. (2006). Chemical Composition and Antioxidant Properties of Clove Leaf Essential Oil. Journal of Agricultural and Food Chemistry, 54(17), 6303--6307. DOI: 10.1021/jf060608c
+    \item Kaur, K., Kaushal, S., \& Arora, R. (2019). Chemical composition, antioxidant and antifungal potential of clove (Syzygium aromaticum) essential oil, its major compound and its derivatives. J Essent Oil Bear Plants, 22(5), 1195-1217. DOI: 10.1080/0972060X.2019.1688689
+    \item Kneale, M., Bartholomew, J. S., Davies, E., \& Denning, D. W. (2016). Global access to antifungal therapy and its variable cost. Journal of Antimicrobial Chemotherapy, 71(12), 3599--3606. DOI: 10.1093/jac/dkw325
+    \item Kouidhi, B., Zmantar, T., \& Bakhrouf, A. (2010). Anticariogenic and cytotoxic activity of clove essential oil (Eugenia caryophyllata) against a large number of oral pathogens. Annals of Microbiology, 60(4), 599-604. DOI: 10.1007/s13213-010-0092-6
+    \item Kumar Pandey, V., Shams, R., Singh, R., Dar, A. H., Pandiselvam, R., Rusu, A. V., \& Trif, M. (2022). A comprehensive review on clove (Caryophyllus aromaticus L.) essential oil and its significance in the formulation of edible coatings for potential food applications. Frontiers in Nutrition, 9. DOI: 10.3389/fnut.2022.987674
+    \item Lin, L., Peng, S., Shi, C., Li, C., Hua, Z., \& Cui, H. (2022). Preparation and characterization of cassava starch/sodium carboxymethyl cellulose edible film incorporating apple polyphenols. International Journal of Biological Macromolecules, 212, 155-164. DOI: 10.1016/j.ijbiomac.2022.05.121
+    \item Manavathu, E. K., Cutright, J. L., \& Chandrasekar, P. H. (1998). Comparison of the in-vitro activity of voriconazole (UK-109,496), itraconazole and amphotericin B against clinical isolates of Aspergillus fumigatus. J Antimicrob Chemother., 42(4), 531-534. DOI: 10.1093/jac/42.4.531
+    \item Nirmal, N. P., Santivarangkna, C., Rajput, M. S., \& Benjakul, S. (2020). Trends in shrimp processing waste utilization: An industrial prospective. Trends in Food Science \& Technology, 103, 20-35. DOI: 10.1016/j.tifs.2020.07.001
+    \item NM, J., RM, R., G, G., Maliakel, B., D, S., \& IM, K. (2015). Au-delà du goût : un extrait dé-aromatisé riche en polyphénol de bourgeons de clou de girofle (Syzygium aromaticum L) comme nouvel ingrédient antioxydant alimentaire. Nourriture \& Fonction, 6(10), 3373--3382. DOI: 10.1039/c5fo00682a
+    \item Oakley, K. L., Moore, C. B., \& Denning, D. W. (1998). In-vitro activity of voriconazole against Aspergillus spp. and comparison with itraconazole and amphotericin B. Journal of Antimicrobial Chemotherapy, 42(1), 91--94. DOI: 10.1093/jac/42.1.91
+    \item Oliveira, R. C., Carvajal-Moreno, M., Mercado-Ruaro, P., Rojo-Callejas, F., \& Correa, B. (2020). Essential oils trigger an antifungal and anti-aflatoxigenic effect on Aspergillus flavus via the induction of apoptosis-like cell death and gene regulation. Food Control, 110, 107038. DOI: 10.1016/j.foodcont.2019.107038
+    \item Pinto, E., Vale-Silva, L., Cavaleiro, C., \& Salgueiro, L. (2009). Antifungal activity of the clove essential oil from Syzygium aromaticum on Candida, Aspergillus and dermatophyte species. Journal of Medical Microbiology, 58(11), 1454--1462. DOI: 10.1099/jmm.0.010538-0
+    \item Prashar, A., Locke, I. C., \& Evans, C. S. (2006). Cytotoxicity of clove (Syzygium aromaticum) oil and its major components to human skin cells. Cell Proliferation, 39(4), 241--248. DOI: 10.1111/j.1365-2184.2006.00437.x
+    \item Qin, Y. L., Zhang, S. B., Ding, W. Z., et al. (2023). The effect of volatile compounds of Syzygium aromaticum flower buds against Aspergillus flavus growth on wheat grain at postharvest stage. Food Control, 145, 109450. DOI: 10.1016/j.foodcont.2022.109450
+    \item Sameza, M. L., Nguemnang Mabou, L. C., Tchameni, S. N., et al. (2016a). Evaluation of Clove Essential Oil as a Mycobiocide Against Rhizopus stolonifer and Fusarium solani, Tuber Rot Causing Fungi in Yam (Dioscorea rotundata Poir.). Journal of Phytopathology, 164(7-8), 433-440. DOI: 10.1111/jph.12468
+    \item Sameza, M. L., Tchameni, S. N., Dongmo, A. E. J., Jazet, P. M. D., \& Tchoumbougnang, F. (2016b). Growth inhibition of the stored fish (Ethmalosa fimbriata) fungus Aspergillus flavus, exposed to extracted essential oils from Callistemon citrinus and Ocimum canum. African Journal of Microbiology Research, 10(30), 1164--1172. DOI: 10.5897/ajmr2016.8028
+    \item Santamarina, M. P., Roselló, J., Giménez, S., \& Blázquez, M. A. (2016). Commercial Laurus nobilis L. and Syzygium aromaticum L. Merr. \& Perry essential oils against post-harvest phytopathogenic fungi on rice. LWT, 65, 325--332. DOI: 10.1016/j.lwt.2015.08.040
+    \item Sinha, K. K., Sinha, A. K., \& Prasad, G. (1993). The effect of clove and cinnamon oils on growth of and aflatoxin production by Aspergillus flavus. Letters in Applied Microbiology, 16(3), 114--117. DOI: 10.1111/j.1472-765x.1993.tb01373.x
+    \item Soares, N. M., Mendes, T. S., \& Vicente, A. A. (2013). Effect of chitosan-based solutions applied as edible coatings and water glazing on frozen salmon preservation -- A pilot-scale study. Journal of Food Engineering, 119(2), 316-323. DOI: 10.1016/j.jfoodeng.2013.05.018
+    \item Vieira, B. B., Mafra, J. F., Bispo, A. S. da R., et al. (2019). Combination of chitosan coating and clove essential oil reduces lipid oxidation and microbial growth in frozen stored tambaqui (Colossoma macropomum) fillets. LWT, 116, 108546. DOI: 10.1016/j.lwt.2019.108546
+    \item Viuda-Martos, M., Ruiz-Navajas, Y., Fernández-López, J., \& Pérez-Álvarez, J. A. (2007). Antifungal Activities of Thyme, Clove and Oregano Essential Oils. Journal of Food Safety, 27(1), 91-101. DOI: 10.1111/j.1745-4565.2007.00063.x
+    \item Waller, J. M., Siti, R., \& Sastraatmadja, I. (1975). Sumatra disease of cloves in Indonesia. PANS Pest Artic News summ., 21(2), 141-154. DOI: 10.1080/09670877509411385
+    \item Wildfeuer, A., Seidl, H. P., Paule, I., \& Haberreiter, A. (1998). In vitro evaluation of voriconazole against clinical isolates of yeasts, moulds and dermatophytes in comparison with itraconazole, ketoconazole, amphotericin B and griseofulvin. Mycoses, 41(7-8), 309-319. DOI: 10.1111/j.1439-0507.1998.tb00344.x
+    \item Wu, C. J., Wang, H. C., Lee, J. F., et al. (2018). Comparison of the Sensititre YeastOne and CLSI M38-A2 microdilution methods in determining the activity of amphotericin B, itraconazole, voriconazole, and posaconazole against Aspergillus species. J Clin Microbiol., 56(9), e00780-18. DOI: 10.1128/jcm.00780-18
+    \item Wulandari, E., Suryantini, A., Irham, \& Mulyo, J. H. (2019). Revitalization of cloves cultivation in Central Java, Indonesia. IOP Conf Ser Earth Environ Sci., 314, 012085. DOI: 10.1088/1755-1315/314/1/012085
+    \item Xing, Y., Xu, Q., Li, X., Che, Z., \& Yun, J. (2011). Antifungal Activities of Clove Oil Against Rhizopus nigricans, Aspergillus flavus and Penicillium citrinum In Vitro and in Wounded Fruit Test. Journal of Food Safety, 32(1), 84--93. DOI: 10.1111/j.1745-4565.2011.00347.x
+    \item Yayi Ladekan, E., Koudoro, Y., Chabi Sacca, B. F., et al. (2012). Chemical and biological investigations of Syzygium aromaticum L. essential oil from Benin. Int J Biol Chem Sci., 6(3), 1363-1373. DOI: 10.4314/ijbcs.v6i3.37
+    \item Yu, D., Wu, L., Regenstein, J. M., et al. (2019). Recent advances in quality retention of non-frozen fish and fishery products: A review. Critical Reviews in Food Science and Nutrition, 60(10), 1747-1759. DOI: 10.1080/10408398.2019.1596067
+\end{itemize}
+}

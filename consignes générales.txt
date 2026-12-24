@@ -1,0 +1,9 @@
+Toutes ces règles doivent s'appliquer de manière globale à l'ensemble du document.
+
+Police de Base : Times New Roman.
+Alignement : Texte entièrement justifié.
+Interligne : Strictement 1,5 ligne.
+Marges : Strictement 2,5 cm sur les quatre côtés (haut, bas, gauche, droite).
+Titres des Chapitres : Police taille 14pt, en gras, et en LETTRES CAPITALES.
+Titres des Sections (Sous-titres) : Police taille 12pt, en gras, et en minuscules (sauf la première lettre).
+Paragraphes : Police taille 12pt, style normal (simple).

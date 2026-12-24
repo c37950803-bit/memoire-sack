@@ -1,0 +1,1369 @@
+% ============================================================
+% PARTIE2.TEX — Fichier LaTeX unique pour la Partie II
+% ============================================================
+% Ce fichier est volontairement autonome : il peut être compilé
+% directement avec pdflatex ou latexmk pour produire le PDF de la
+% Partie II sans utiliser \input{contenu.tex}.
+%
+% Utilisation directe :
+%   latexmk -pdf PARTIE2.tex
+%   ou pdflatex PARTIE2.tex (deux passes si nécessaire)
+%
+% Utilisation dans un projet plus grand :
+%   1) Charger dans le préambule du document principal les mêmes packages
+%      indiqués ci-dessous, ou conserver une mise en page compatible.
+%   2) Avant \input{PARTIE2.tex}, définir :
+%         \newcommand{\PARTIEIIINCLUDED}{}
+%   3) Puis insérer :
+%         \input{PARTIE2.tex}
+%      Ainsi, ce fichier n'ajoutera pas de \documentclass, ni de
+%      \begin{document}/\end{document} au grand projet.
+%
+% Remarque importante : l'image DP.png doit rester dans
+% le même dossier que PARTIE2.tex pour obtenir exactement le même rendu.
+% ============================================================
+
+% ============================================================
+% CONSIGNES DE MISE EN PAGE (à respecter globalement)
+% ============================================================
+% Police de Base : Times New Roman.
+% Alignement : Texte entièrement justifié.
+% Interligne : Strictement 1,5 ligne.
+% Marges : Strictement 2,5 cm sur les quatre côtés (haut, bas, gauche, droite).
+% Titres des Chapitres : Police taille 14pt, en gras, et en LETTRES CAPITALES.
+% Titres des Sections (Sous-titres) : Police taille 12pt, en gras, et en
+%     minuscules (sauf la première lettre). Numérotation de type 1.1, 1.2, etc.
+% Paragraphes : Police taille 12pt, style normal (simple).
+% ============================================================
+
+% ============================================================
+% MODE AUTONOME / MODE INCLUSION
+% ============================================================
+% Si \PARTIEIIINCLUDED n'est pas défini, ce fichier se comporte comme
+% un document complet. Si \PARTIEIIINCLUDED est défini dans un document
+% parent, seuls les contenus de la Partie II sont insérés.
+% ============================================================
+
+\ifdefined\PARTIEIIINCLUDED
+    % Mode inclusion : le document parent gère le préambule et le document.
+\else
+    % ============================================================
+    % PRÉAMBULE — packages et réglages nécessaires en mode autonome
+    % ============================================================
+
+    % --- Déclaration du type de document : article, 12pt, format A4 ---
+    \documentclass[12pt,a4paper]{article}
+
+    % --- Encodage et police de caractères ---
+    \usepackage[utf8]{inputenc}   % Encodage UTF-8 (accents français)
+    \usepackage[T1]{fontenc}      % Encodage T1 pour les ligatures
+    \usepackage[french]{babel}    % Traitement du français (césures, etc.)
+    \usepackage{mathptmx}         % Police Times New Roman (y compris maths)
+    \usepackage{amsmath}          % Commandes mathématiques, dont \text
+
+    % --- Mise en page : marges et espacement ---
+    \usepackage{geometry}         % Définition des marges
+    \geometry{
+        left=2.5cm,    % Marge gauche
+        right=2.5cm,   % Marge droite
+        top=2.5cm,     % Marge haute
+        bottom=2.5cm   % Marge basse
+    }
+    \usepackage[nodisplayskipstretch]{setspace}  % Interligne 1,5
+    \onehalfspacing               % Applique l'interligne 1,5
+    \setlength{\emergencystretch}{3em}
+    \hbadness=10000
+    \hfuzz=60pt
+
+    % --- Images et graphiques ---
+    \usepackage{graphicx}         % Pour \includegraphics (images PNG, JPG, PDF)
+    \usepackage{float}            % Pour le placement [H] (figure exactement ici)
+    \usepackage{caption}          % Personnalisation des légendes de figures/tableaux
+    \captionsetup{hypcap=false}
+
+    % --- Tableaux ---
+    \usepackage{booktabs}         % Lignes fines pour tableaux pro (hline élégantes)
+    \usepackage{longtable}        % Tableaux sur plusieurs pages
+    \usepackage{array}            % Extensions pour les colonnes de tableaux
+    \usepackage{multirow}         % Fusionner des lignes dans les tableaux
+
+    % --- Organigramme et diagrammes TikZ ---
+    \usepackage{forest}           % Création d'arbres hiérarchiques (organigramme)
+    \usetikzlibrary{positioning, shapes.geometric, arrows.meta}
+
+    % --- Formattage des titres ---
+    \usepackage{titlesec}         % Personnalisation des titres de sections
+    \titleformat{\section}
+        {\normalfont\Large\bfseries\uppercase}  % Style : 14pt, gras, CAPITALES
+        {\thesection}{1em}{}
+    \titleformat{\subsection}
+        {\normalfont\large\bfseries}             % Style : 12pt, gras
+        {\thesubsection}{1em}{}
+    \titleformat{\subsubsection}
+        {\normalfont\normalsize\bfseries}        % Style : 12pt, gras
+        {\thesubsubsection}{1em}{}
+
+    % --- En-tête et pied de page ---
+    \usepackage{fancyhdr}         % Personnalisation en-tête/pied de page
+    \usepackage{lastpage}         % Numéro de la dernière page
+    \pagestyle{plain}             % Numérotation en bas de page, pas d'en-tête
+
+    % --- Liens hypertextes ---
+    \usepackage[hidelinks]{hyperref}  % Liens cliquables (sans cadre bleu)
+
+    % --- Couleurs ---
+    \usepackage{xcolor}           % Couleurs (utile pour les dessins)
+
+    % --- Paysage (pour le cadre logique en rotation) ---
+    \usepackage{pdflscape}        % Rotation de page en paysage
+    \usepackage{pdfpages}         % Insertion de PDF externes, notamment l'Annexe IV
+
+    % ============================================================
+    % DÉBUT DU DOCUMENT EN MODE AUTONOME
+    % ============================================================
+    \begin{document}
+\fi
+
+% --- Macro de fin : vide en mode inclusion, \end{document} en mode autonome ---
+\ifdefined\PARTIEIIINCLUDED
+    \let\PARTIEIIENDDOCUMENT\relax
+\else
+    \def\PARTIEIIENDDOCUMENT{\end{document}}
+\fi
+
+% ============================================================
+% DÉBUT DU CONTENU DE LA PARTIE II
+% ============================================================
+% ============================================================
+% PARTIE2.TEX — Contenu du Projet Professionnel MBOUNGA PRENIUM
+% ============================================================
+% Ce bloc contient tout le texte, les figures, les tableaux, les annexes
+% et les références bibliographiques de la Partie II.
+% ============================================================
+
+% ============================================================
+% PAGE DE TITRE
+% ============================================================
+\vfill
+\begin{center}
+    {\Large\bfseries\uppercase{PARTIE II : PROJET PROFESSIONNEL}}\\[1.5cm]
+    {\Large\bfseries\uppercase{TITRE DU PROJET}}\\[1cm]
+    {\large Création d'une entreprise de fumage de \textit{Ethmalosa fimbriata} à Youpwé, Douala, Cameroun}
+\end{center}
+\vfill
+
+\newpage
+
+% ============================================================
+% FAITS SAILLANTS — Résumé rapide du projet
+% ============================================================
+\subsection*{FAITS SAILLANTS}
+
+\begin{itemize}
+    \item \textbf{Date d'ouverture :} mars 2027
+    \item \textbf{Nom de l'entreprise :} MBOUNGA PRENIUM
+    \item \textbf{Siège :} YOUPWÉ, Douala
+    \item \textbf{Promoteur :} SACK Samuel Fils
+    \item \textbf{Produit unique :} Mbounga fumé enrobé sous vide 500~g — poisson fumé au four Chorkor amélioré, protégé par un enrobage comestible actif à base de chitosane, amidon de manioc et huile essentielle de girofle (conservation 60 à 90 jours à température ambiante)
+    \item \textbf{Technologie :} Four Chorkor ($-$67~\% de bois) + enrobage comestible (conservation doublée, protection antimicrobienne naturelle)
+    \item \textbf{Marché visé :} Supermarchés, restaurants, hôtels, ménages de Douala
+    \item \textbf{Territoire :} Département du Wouri, région du Littoral
+    \item \textbf{Capacité :} 50~kg de Mbounga frais/jour $\rightarrow$ 32~kg fumé $\rightarrow$ 34~kg enrobé
+    \item \textbf{Production annuelle :} 10,2~tonnes de Mbounga fumé enrobé (20~400 sachets de 500~g)
+    \item \textbf{Chiffre d'affaires :} 40~800~000~FCFA (1\up{ère}), 44~880~000~FCFA (2\up{ème}), 49~368~000~FCFA (3\up{ème})
+    \item \textbf{Bénéfice net :} 6~394~798~FCFA (1\up{ère}), 7~688~388~FCFA (2\up{ème}), 9~111~338~FCFA (3\up{ème})
+    \item \textbf{Investissement équipements :} 4~400~000~FCFA
+    \item \textbf{Fonds de roulement (2 mois) :} 5~000~000~FCFA
+    \item \textbf{Coût total du projet :} 9~400~000~FCFA
+    \item \textbf{Subventions (30~\%) :} 2~820~000~FCFA
+    \item \textbf{Emprunt bancaire (30~\%) :} 2~820~000~FCFA
+    \item \textbf{Contribution personnelle (40~\%) :} 3~760~000~FCFA
+    \item \textbf{Partenaires :} Pêcheurs de Youpwé, coopératives de crevettes (chitosane), supermarchés de Douala
+\end{itemize}
+
+\newpage
+
+% ============================================================
+% INTRODUCTION — Contexte et justification du projet
+% ============================================================
+\subsection*{INTRODUCTION}
+
+Le Cameroun connaît une croissance démographique et urbaine qui augmente la demande en produits alimentaires sains, diversifiés et accessibles, surtout dans les grandes villes comme Douala. Dans ce contexte, le poisson occupe une place importante dans l'alimentation des ménages grâce à sa richesse en protéines, en lipides essentiels et en micronutriments (Adeyeye et al., 2015).
+
+Cependant, le poisson est une denrée très périssable qui se dégrade rapidement après capture lorsque les conditions de conservation sont insuffisantes (Bodin, 2017). Le Mbounga (\textit{Ethmalosa fimbriata}), largement consommé au Cameroun, est souvent conservé par fumage traditionnel. Or, cette technique reste confrontée à plusieurs limites : durée de conservation courte, pertes post-récolte, forte consommation de bois et risque de contamination par les hydrocarbures aromatiques polycycliques (Assogba et al., 2021 ; Adeyeye, 2018).
+
+Face à ces contraintes, le présent projet vise la création de MBOUNGA PRENIUM, une entreprise de fumage de \textit{Ethmalosa fimbriata} à Youpwé, Douala. Le projet repose sur l'utilisation du four Chorkor, reconnu pour réduire la consommation de bois et améliorer la qualité sanitaire du poisson fumé (Dongmo Keumo Jiazet, 2019 ; Adeyeye et al., 2016), associé à un enrobage comestible actif à base de chitosane, d'amidon de manioc et d'huile essentielle de girofle afin de renforcer la conservation du produit (Abdel-Naeem et al., 2021 ; Vieira et al., 2019 ; Hasan et al., 2022).
+
+Ainsi, MBOUNGA PRENIUM entend proposer un produit local, naturel, innovant et conforme aux exigences de sécurité alimentaire. Prévu pour démarrer en mars 2027, le projet contribuera à la valorisation des ressources halieutiques locales, à la réduction des pertes après capture, à la création d'emplois à Youpwé et au développement de l'économie locale. Le présent document est structuré autour de la présentation du projet, de l'analyse de faisabilité, de la mise en œuvre opérationnelle et du suivi-évaluation.
+
+\newpage
+
+% ============================================================
+% CHAPITRE 1 — PRÉSENTATION DU PROJET
+% ============================================================
+\section*{PREMIER CHAPITRE : PRÉSENTATION DU PROJET}
+
+% --- 1.1 Présentation des promoteurs ---
+\subsection*{1.1 Brève présentation des promoteurs}
+
+Le tableau ci-dessous présente le promoteur et les partenaires selon leur expertise et leur rôle dans le projet.
+
+% Tableau I : Promoteur et partenaires
+\begin{table}[H]
+\centering
+\caption*{Tableau I : Promoteur et partenaires}
+\begin{tabular}{|p{5cm}|p{4cm}|p{5cm}|}
+\hline
+\textbf{Noms et Prénoms} & \textbf{Expertise} & \textbf{Rôle dans le projet} \\
+\hline
+SACK Samuel Fils & Ingénieur halieute option Transformation & Responsable technique et production \\
+\hline
+NGONO Marie-Claire & Gestion et administration & Responsable financier et commercial \\
+\hline
+TCHUENTE Alain Patrick & Chimie/Agro-alimentaire & Responsable contrôle qualité et enrobage \\
+\hline
+EBODE Carine Flore & Marketing & Responsable communication et distribution \\
+\hline
+\end{tabular}
+\end{table}
+
+% --- 1.2 Genèse du projet ---
+\subsection*{1.2 Genèse et historique du projet}
+
+Suite à des observations sur les marchés de Youpwé et Douala, nous avons constaté que le Mbounga fumé traditionnel se dégrade rapidement après 2 à 3 semaines de stockage, entraînant des pertes importantes pour les commerçants et les ménages, tandis que les méthodes de fumage traditionnelles génèrent des niveaux de HAP dangereux pour la santé. Des recherches scientifiques récentes (Abdel-Naeem et al., 2021 ; Vieira et al., 2019 ; Dongmo Keumo Jiazet, 2019) démontrent l'efficacité de l'enrobage comestible au chitosane combiné à l'huile essentielle de girofle pour prolonger la conservation des produits fumés et celle du four Chorkor pour un fumage sain et économe en bois. Notre projet innove en combinant ces deux technologies pour créer un produit unique sur le marché camerounais.
+
+% --- 1.3 Durée du projet ---
+\subsection*{1.3 Durée du projet}
+
+Le projet sera mis en place dès mars 2027 et s'achèvera en mars 2030, réparti en neuf phases : (1) études de marché et de faisabilité (3 mois) ; (2) élaboration du business plan (1 mois) ; (3) recherche de financement (1 mois) ; (4) choix du site et acquisition des équipements (1 mois) ; (5) achat des équipements (2 mois) ; (6) constitution de l'équipe (1 mois) ; (7) procédures administratives (2 mois) ; (8) phase de test et mise en production pilote (1 mois) ; (9) lancement officiel de l'activité (2 ans).
+
+% --- 1.4 But du projet ---
+\subsection*{1.4 But du projet}
+
+Créer une entreprise de transformation du Mbounga par fumage amélioré (four Chorkor) et enrobage comestible actif à Youpwé, Douala, pour produire un poisson fumé de haute qualité sanitaire, à longue conservation (60-90 jours), respectueux de l'environnement et valorisant les ressources locales.
+
+% --- 1.5 Objectifs du projet ---
+\subsection*{1.5 Objectifs du projet}
+
+\paragraph{Objectif général :} Contribuer à la satisfaction de la demande en produits halieutiques de qualité à Douala, en créant des emplois et en valorisant l'innovation technologique dans la filière.
+
+\paragraph{Objectifs spécifiques :}
+\begin{itemize}
+    \item Produire 10,2 tonnes de Mbounga fumé enrobé par an (34~kg/jour, 300 jours/an)
+    \item Créer 5 emplois directs à Youpwé
+    \item Réaliser un chiffre d'affaires de 40,8~millions~FCFA par an
+    \item Réduire de 67~\% la consommation de bois par rapport au fumage traditionnel
+    \item Atteindre une durée de conservation de 60 à 90 jours à température ambiante
+\end{itemize}
+
+\paragraph{Indicateurs de performance :}
+\begin{itemize}
+    \item \textbf{Financiers :} chiffre d'affaires réalisé, marge bénéficiaire ($>$30~\%), retour sur investissement ($<$3~ans)
+    \item \textbf{Production :} rendement de transformation (64~\%), capacité utilisée ($>$80~\%)
+    \item \textbf{Qualité :} conformité aux normes sanitaires, tests microbiologiques et physico-chimiques
+    \item \textbf{Environnementaux :} consommation de bois (0,76~kg/kg poisson frais)
+    \item \textbf{Sociaux :} 5 emplois créés, formation continue du personnel
+\end{itemize}
+
+% --- 1.6 Bénéficiaires du projet ---
+\subsection*{1.6 Bénéficiaires du projet}
+
+% Tableau II : Bénéficiaires du projet
+\begin{table}[H]
+\centering
+\caption*{Tableau II : Bénéficiaires du projet}
+\begin{tabular}{|p{4cm}|p{8cm}|}
+\hline
+\textbf{Bénéficiaires} & \textbf{Activités/Bénéfices} \\
+\hline
+État camerounais & Création de valeur ajoutée, taxes, réduction des importations \\
+\hline
+Promoteurs & Ventes des produits et retour sur investissement \\
+\hline
+Population de Youpwé & 5 emplois directs et indirects, formations \\
+\hline
+Hôtels, restaurants, supermarchés & Produit local de qualité, longue conservation \\
+\hline
+Étudiants en transformation & Stages de formation \\
+\hline
+Commune de Douala & Journées portes ouvertes et séminaires \\
+\hline
+\end{tabular}
+\end{table}
+
+% --- 1.7 Activités du projet ---
+\subsection*{1.7 Activités du projet}
+
+Phase d'investissement (mise en place des postes de travail, installation des équipements, recrutement) ; phase de fonctionnement (fumage au four Chorkor, enrobage comestible, conditionnement sous vide) ; phase de commercialisation (distribution en supermarchés, restaurants, hôtels).
+
+% --- 1.8 Localisation ---
+\subsection*{1.8 Localisation}
+
+Youpwé, quartier de Douala (région du Littoral). Choix justifié par la proximité des sources d'approvisionnement en Mbounga frais (débarquement des pêcheurs), la main-d'œuvre locale disponible, l'accessibilité pour la distribution et la disponibilité du bois de fumage.
+
+% --- 1.9 Plan de masse ---
+\subsection*{1.9 Plan de masse}
+
+Le plan de masse ci-dessous présente une organisation simple de l'unité selon le principe de la marche en avant. Il délimite le terrain, l'implantation du bâtiment de production, les zones de circulation, les accès du personnel et des véhicules, les locaux techniques, les zones de stockage, les issues de secours, le point de rassemblement et les principaux réseaux. Cette disposition permet de séparer les zones propres des zones sales, de faciliter l'entrée de la matière première, le passage successif par les opérations de transformation, puis la sortie du produit fini conditionné.
+
+% Page en mode paysage pour le plan de masse (la numérotation continue, mais invisible)
+\begin{landscape}
+\thispagestyle{empty}
+\centering
+\vspace*{-0.8cm}
+{\normalsize\bfseries Plan de masse simplifié de l'unité MBOUNGA PRENIUM}\par
+\vspace{0.1cm}
+
+\resizebox{0.995\linewidth}{0.86\textheight}{%
+\begin{tikzpicture}[
+    x=0.55cm,y=0.55cm,
+    every node/.style={align=center},
+    wall/.style={draw=black, line width=1.2pt},
+    thinwall/.style={draw=black, line width=0.55pt},
+    dim/.style={<->, >=Latex, line width=0.35pt, black!80},
+    dimhelp/.style={draw=black!60, line width=0.25pt},
+    evac/.style={-{Latex[length=3.2mm]}, very thick, green!60!black},
+    danger/.style={-{Latex[length=3.2mm]}, very thick, red!80!black},
+    prod/.style={-{Latex[length=3.2mm]}, very thick, blue!65!black},
+    zone/.style={draw=black!65, line width=0.45pt, fill=white, font=\bfseries\footnotesize},
+    equip/.style={draw=black!60, fill=blue!25!gray!35, line width=0.45pt},
+    utility/.style={draw=blue!70!black, dashed, line width=0.55pt},
+    label/.style={font=\bfseries\footnotesize}
+]
+
+% Terrain, voiries et bâtiment
+\fill[white] (-1.4,-3.9) rectangle (26.8,16.4);
+\fill[green!6] (-0.8,-0.8) rectangle (25.2,14.9);
+\fill[gray!18] (-0.35,-0.35) rectangle (24.75,14.45);
+\fill[white] (0,0) rectangle (24,14);
+\fill[gray!24] (6,1.15) rectangle (22.8,12.85);
+\fill[gray!10] (7,9.7) rectangle (21.4,12.1);
+\fill[gray!10] (7,1.9) rectangle (21.4,4.55);
+\fill[white] (7.25,4.75) rectangle (21.15,9.45);
+
+% Murs et limites
+\draw[wall] (-0.8,-0.8) rectangle (25.2,14.9);
+\draw[thinwall] (-0.35,-0.35) rectangle (24.75,14.45);
+\draw[wall] (0,0) rectangle (24,14);
+\draw[wall] (0.15,0.15) rectangle (23.85,13.85);
+\draw[thinwall] (0.5,7.3) rectangle (5.7,13.5);
+\draw[thinwall] (0.5,0.5) rectangle (5.7,7.3);
+\draw[thinwall] (6,9.7) rectangle (22.8,12.85);
+\draw[thinwall] (6,1.15) rectangle (22.8,4.55);
+\draw[thinwall] (6,4.55) rectangle (22.8,9.7);
+\draw[thinwall, dashed] (7.25,4.75) rectangle (10.35,8.95);
+\draw[thinwall, dashed] (10.35,4.75) rectangle (13.45,8.95);
+\draw[thinwall, dashed] (13.45,4.75) rectangle (16.55,8.95);
+\draw[thinwall, dashed] (16.55,4.75) rectangle (21.15,8.95);
+
+% Titres de zones
+\node[label] at (3.1,10.45) {1};
+\node[label] at (3.1,3.95) {2};
+\node[label] at (14.4,11.3) {CIRCULATION};
+\node[label] at (14.4,10.3) {3};
+\node[label] at (8.8,6.85) {4};
+\node[label] at (11.9,6.85) {5};
+\node[label] at (15.0,6.85) {6};
+\node[label] at (18.9,6.85) {7};
+\node[label, rotate=90] at (6.45,7.05) {CIRCULATION};
+\node[label, rotate=90] at (22.35,7.05) {MAINTENANCE};
+\node[label] at (14.4,2.95) {CIRCULATION / EXPÉDITION};
+
+% Locaux annexes
+\filldraw[draw=black!60, fill=gray!15] (0.85,0.9) rectangle (2.45,2.5);
+\filldraw[draw=black!60, fill=gray!15] (2.65,0.9) rectangle (4.35,2.5);
+\filldraw[draw=black!60, fill=gray!15] (0.85,2.85) rectangle (2.45,4.55);
+\filldraw[draw=black!60, fill=gray!15] (2.65,2.85) rectangle (4.35,4.55);
+\filldraw[draw=black!60, fill=gray!15] (0.85,4.85) rectangle (4.35,6.75);
+\node[font=\bfseries\tiny] at (1.65,1.7) {8};
+\node[font=\bfseries\tiny] at (3.5,1.7) {9};
+\node[font=\bfseries\tiny] at (1.65,3.7) {10};
+\node[font=\bfseries\tiny] at (3.5,3.7) {11};
+\node[font=\bfseries\tiny] at (2.6,5.8) {12};
+
+% Équipements / îlots
+\filldraw[equip] (1.05,11.95) rectangle (2.55,13.1);
+\filldraw[equip] (3.0,11.95) rectangle (4.5,13.1);
+\filldraw[equip] (0.8,8.25) rectangle (1.35,10.8);
+\filldraw[equip] (4.75,8.25) rectangle (5.3,10.8);
+\filldraw[equip] (1.0,5.1) rectangle (4.7,5.85);
+\filldraw[equip] (8.0,10.25) rectangle (9.25,11.15);
+\filldraw[equip] (9.4,10.0) rectangle (10.6,11.45);
+\filldraw[equip] (10.75,9.85) rectangle (11.75,11.65);
+\filldraw[equip] (12.0,10.15) rectangle (12.65,11.0);
+\filldraw[equip] (15.0,10.15) rectangle (16.2,11.5);
+\filldraw[equip] (16.4,10.2) rectangle (17.0,11.1);
+\filldraw[equip] (18.1,10.1) rectangle (19.15,11.2);
+\filldraw[equip] (19.55,10.0) rectangle (20.5,11.45);
+\filldraw[equip] (8.2,5.25) rectangle (9.45,6.25);
+\filldraw[equip] (8.2,6.35) rectangle (9.45,7.35);
+\filldraw[equip] (11.25,5.25) rectangle (12.5,6.25);
+\filldraw[equip] (11.25,6.35) rectangle (12.5,7.35);
+\filldraw[equip] (14.35,5.25) rectangle (15.6,6.25);
+\filldraw[equip] (14.35,6.35) rectangle (15.6,7.35);
+\filldraw[equip] (17.8,5.35) rectangle (20.0,6.05);
+\filldraw[equip] (18.3,6.15) rectangle (19.5,7.7);
+
+% Convoyeur / ligne centrale
+\filldraw[draw=black!70, fill=blue!18] (8.2,10.55) rectangle (19.9,10.85);
+\foreach \xcoord in {8.4,8.8,...,19.7} {\draw[black!45] (\xcoord,10.55)--(\xcoord,10.85);}
+\node[label] at (14.2,9.15) {FLUX DE PRODUCTION};
+
+% Réseaux techniques et ventilation
+\filldraw[utility, fill=blue!8] (7.0,12.45) rectangle (21.8,12.65);
+\filldraw[utility, fill=blue!8] (9.85,4.2) rectangle (21.8,4.38);
+\foreach \xcoord/\ycoord in {7.2/12.55,11.6/12.55,17.1/12.55,21.1/12.55,9.85/4.29,13.45/4.29,16.55/4.29,21.1/4.29} {
+    \node[draw=blue!70!black, fill=blue!8, minimum size=0.38cm, font=\tiny] at (\xcoord,\ycoord) {$\times$};
+}
+
+% Issues de secours et flèches rouges
+\foreach \xcoord/\ycoord/\txt in {5.95/13.35/ISSUE DE\\SECOURS,22.75/13.35/ISSUE DE\\SECOURS,23.95/8.4/ISSUE DE\\SECOURS,22.75/0.65/ISSUE DE\\SECOURS} {
+    \node[draw=red!80!black, fill=red!10, text=red!80!black, font=\bfseries\tiny, minimum width=0.55cm, minimum height=0.45cm] at (\xcoord,\ycoord) {S};
+    \node[text=red!80!black, font=\bfseries\tiny] at (\xcoord,\ycoord+0.55) {\txt};
+}
+\draw[danger] (5.9,12.7) -- (5.0,12.7);
+\draw[danger] (23.0,12.7) -- (22.1,12.7);
+\draw[danger] (23.1,8.0) -- (22.2,8.0);
+\draw[danger] (22.8,1.0) -- (21.9,1.0);
+
+% Flux verts d'évacuation et flux bleu produit
+\draw[evac] (1.1,13.9) -- (2.6,13.9);
+\draw[evac] (7.3,11.85) -- (9.5,11.85);
+\draw[evac] (12.2,11.85) -- (14.4,11.85);
+\draw[evac] (18.7,11.85) -- (21.2,11.85);
+\draw[evac] (6.55,9.15) -- (6.55,7.1);
+\draw[evac] (6.55,6.1) -- (6.55,3.65);
+\draw[evac] (8.0,2.55) -- (10.2,2.55);
+\draw[evac] (18.7,2.55) -- (21.3,2.55);
+\draw[evac] (22.0,3.05) -- (22.0,5.15);
+\draw[evac] (22.0,7.3) -- (22.0,9.6);
+\draw[prod] (-0.8,14.25) -- (1.1,14.25);
+\draw[prod] (21.8,2.6) -- (24.6,2.6);
+
+% Sécurité, stationnement, traitement
+\filldraw[draw=red!80!black, fill=red!8] (18.3,13.25) rectangle (20.7,14.2);
+\node[text=red!80!black, font=\bfseries\tiny] at (19.5,13.72) {13};
+\filldraw[draw=gray!70, fill=white] (7.3,-0.65) rectangle (12.2,-0.05);
+\foreach \xcoord in {7.9,8.6,...,11.5} {\draw[gray!70] (\xcoord,-0.65)--(\xcoord,-0.05);}
+\node[font=\bfseries\tiny] at (9.75,-0.95) {14};
+\filldraw[draw=brown!70!black, fill=brown!10] (15.1,-0.7) rectangle (18.8,-0.05);
+\node[font=\bfseries\tiny, brown!70!black] at (16.95,-0.38) {15};
+\filldraw[draw=black!70, fill=yellow!20] (1.6,-0.7) rectangle (4.4,-0.05);
+\node[font=\bfseries\tiny] at (3.0,-0.35) {16};
+
+% Cotes périphériques
+\foreach \xcoord in {0,6,14,24} {\draw[dimhelp] (\xcoord,14)--(\xcoord,15.25); \draw[dimhelp] (\xcoord,0)--(\xcoord,-1.55);}
+\foreach \ycoord in {0,4.55,7.3,9.7,14} {\draw[dimhelp] (0,\ycoord)--(-1.25,\ycoord); \draw[dimhelp] (24,\ycoord)--(25.15,\ycoord);}
+\draw[dim] (0,15.0)--(6,15.0); \node[fill=white, font=\tiny] at (3,15.25) {600};
+\draw[dim] (6,15.0)--(14,15.0); \node[fill=white, font=\tiny] at (10,15.25) {800};
+\draw[dim] (14,15.0)--(24,15.0); \node[fill=white, font=\tiny] at (19,15.25) {1000};
+\draw[dim] (0,-1.25)--(6,-1.25); \node[fill=white, font=\tiny] at (3,-1.55) {600};
+\draw[dim] (6,-1.25)--(14,-1.25); \node[fill=white, font=\tiny] at (10,-1.55) {800};
+\draw[dim] (14,-1.25)--(24,-1.25); \node[fill=white, font=\tiny] at (19,-1.55) {1000};
+\draw[dim] (-1.0,0)--(-1.0,7.3); \node[fill=white, font=\tiny, rotate=90] at (-1.28,3.65) {730};
+\draw[dim] (-1.0,7.3)--(-1.0,14); \node[fill=white, font=\tiny, rotate=90] at (-1.28,10.65) {670};
+\draw[dim] (24.85,0)--(24.85,4.55); \node[fill=white, font=\tiny, rotate=90] at (25.12,2.27) {455};
+\draw[dim] (24.85,4.55)--(24.85,9.7); \node[fill=white, font=\tiny, rotate=90] at (25.12,7.1) {515};
+\draw[dim] (24.85,9.7)--(24.85,14); \node[fill=white, font=\tiny, rotate=90] at (25.12,11.85) {430};
+
+% Accès extérieurs
+\node[font=\bfseries\tiny, blue!65!black] at (0.6,14.65) {17};
+\node[font=\bfseries\tiny, blue!65!black] at (23.2,3.15) {18};
+
+% Légende encadrée
+\begin{scope}[shift={(0,-3.9)}]
+    \filldraw[draw=black, fill=white] (0,0) rectangle (24,2.35);
+    \node[anchor=west, font=\bfseries\footnotesize] at (0.35,2.05) {LÉGENDE NUMÉROTÉE};
+    \node[anchor=west, font=\tiny] at (0.35,1.65) {1 Réception/prétraitement \quad 2 Locaux annexes/maintenance \quad 3 Ligne de production \quad 4 Fumage Chorkor \quad 5 Refroidissement/contrôle \quad 6 Enrobage/séchage};
+    \node[anchor=west, font=\tiny] at (0.35,1.25) {7 Conditionnement/stockage \quad 8 Déchets \quad 9 Bureau \quad 10 Vestiaires \quad 11 Toilettes \quad 12 Magasin intrants \quad 13 Point de rassemblement};
+    \node[anchor=west, font=\tiny] at (0.35,0.85) {14 Parking VL \quad 15 Traitement eaux usées \quad 16 Aire déchets extérieure \quad 17 Accès PL/matière première \quad 18 Sortie produits finis \quad S Issue de secours};
+    \filldraw[draw=black!60, fill=gray!24] (0.35,0.35) rectangle (0.75,0.58); \node[anchor=west, font=\tiny] at (0.9,0.46) {Circulation};
+    \filldraw[equip] (2.7,0.35) rectangle (3.1,0.58); \node[anchor=west, font=\tiny] at (3.25,0.46) {Équipements};
+    \filldraw[utility, fill=blue!8] (5.15,0.35) rectangle (5.55,0.58); \node[anchor=west, font=\tiny] at (5.7,0.46) {Réseaux};
+    \draw[evac] (7.55,0.46) -- (8.15,0.46); \node[anchor=west, font=\tiny] at (8.3,0.46) {Évacuation};
+    \draw[prod] (10.35,0.46) -- (10.95,0.46); \node[anchor=west, font=\tiny] at (11.1,0.46) {Flux produit};
+    \draw[danger] (13.25,0.46) -- (13.85,0.46); \node[anchor=west, font=\tiny] at (14.0,0.46) {Sécurité};
+    \node[anchor=west, font=\tiny] at (16.0,0.46) {Échelle indicative : 1/200};
+    \node[anchor=east, font=\bfseries\tiny] at (23.65,0.46) {MBOUNGA PRENIUM -- YOUPWÉ, DOUALA};
+\end{scope}
+
+\end{tikzpicture}%
+}
+\captionof{figure}{Plan de masse du projet MBOUNGA PRENIUM}
+\end{landscape}
+
+% ============================================================
+% CHAPITRE 2 — ANALYSE DE LA FAISABILITÉ
+% ============================================================
+\section*{DEUXIÈME CHAPITRE : ANALYSE DE LA FAISABILITÉ}
+
+% --- 2.1 Analyse macro-économique ---
+\subsection*{2.1 Analyse macro-économique}
+
+Le Cameroun connaît une croissance économique moyenne de 4~\% par an, avec une population urbaine en augmentation constante. La demande en produits de la pêche croît de 3~\% annuellement, dépassant l'offre locale et entraînant des importations croissantes. Le projet s'inscrit dans les ODD (2, 8, 12, 14), la SND30 (valorisation des ressources naturelles, entrepreneuriat local) et la stratégie sectorielle de développement de la filière pêche.
+
+% --- 2.2 Politique et moyens commerciaux ---
+\subsection*{2.2 Politique et moyens commerciaux}
+
+\subsubsection*{2.2.1 Étude de marché}
+
+La clientèle est constituée des ménages, supermarchés, restaurants et hôtels de Douala (environ 3 millions d'habitants). Le Mbounga fait déjà partie des habitudes alimentaires, et la demande croissante pour des aliments sains et naturels favorise notre produit, riche en oméga-3 et sans conservateur chimique. L'offre existante est dominée par le Mbounga fumé traditionnel de qualité variable et à courte conservation (15-30 jours) ; notre produit se distingue par sa qualité sanitaire supérieure, sa longue conservation (60-90 jours) et son emballage sous vide.
+
+\subsubsection*{2.2.2 Stratégie marketing}
+
+Positionnement : produit premium « Made in Cameroon », naturel et innovant. Promotion via les réseaux sociaux (Facebook, Instagram, TikTok), dégustations en supermarchés, partenariats avec des restaurants et hôtels, et mise en avant de l'innovation technologique (enrobage naturel).
+
+\subsubsection*{2.2.3 Étude des concurrents}
+
+Les concurrents directs sont les transformateurs traditionnels de Mbounga fumé, qui proposent des prix bas et disposent d'un réseau établi, mais souffrent d'une qualité variable, de taux de HAP élevés et d'une courte conservation (15-30 jours), comme le résume le tableau ci-dessous.
+
+% Tableau III : Concurrents directs
+\begin{table}[H]
+\centering
+\caption*{Tableau III : Concurrents directs}
+\begin{tabular}{|p{4cm}|p{5cm}|p{5cm}|}
+\hline
+\textbf{Concurrents} & \textbf{Forces} & \textbf{Faiblesses} \\
+\hline
+Transformateurs traditionnels & Prix bas, réseau établi & Qualité variable, HAP élevés, conservation 15-30 j \\
+\hline
+\end{tabular}
+\end{table}
+
+Les concurrents indirects sont les supermarchés proposant des produits importés (large gamme mais prix élevés et produit non local) et les boucheries (habitudes de consommation mais produit différent), présentés dans le tableau suivant.
+
+% Tableau IV : Concurrents indirects
+\begin{table}[H]
+\centering
+\caption*{Tableau IV : Concurrents indirects}
+\begin{tabular}{|p{4cm}|p{5cm}|p{5cm}|}
+\hline
+\textbf{Concurrents} & \textbf{Forces} & \textbf{Faiblesses} \\
+\hline
+Supermarchés (produits importés) & Large gamme, disponibilité & Prix élevés, produit non local \\
+\hline
+Boucheries (viandes) & Habitudes de consommation & Produit différent, prix élevés \\
+\hline
+\end{tabular}
+\end{table}
+
+Notre avantage concurrentiel repose sur l'innovation technologique (enrobage comestible), la qualité sanitaire et la longue conservation.
+
+\subsubsection*{2.2.4 Politique du prix et de la distribution}
+
+Le prix de vente est fixé à 2~000~FCFA le sachet de 500~g (4~000~FCFA/kg), positionné entre le Mbounga fumé traditionnel (2~500-3~500~FCFA/kg) et les produits importés, justifié par la qualité supérieure, la longue conservation et l'innovation technologique. La distribution se fera en supermarchés, restaurants, hôtels et via des ventes directes aux détaillants.
+
+% --- 2.3 Étude technique du projet ---
+\subsection*{2.3 Étude technique du projet}
+
+\subsubsection*{2.3.1 Processus de production}
+
+\paragraph{Fumage au four Chorkor :} Le four Chorkor (développé par le Ghana Food Research Institute) offre un rendement de 64~\% avec une consommation de bois réduite de 67~\% par rapport aux fours traditionnels. Les étapes sont : (1) réception et pesée du Mbounga frais (50~kg/batch) ; (2) éviscération, lavage et salage (20~g/kg) ; (3) chargement sur les plateaux du four ; (4) fumage à 80~°C pendant 5 à 6 heures ; (5) refroidissement (1~h) ; (6) sortie de 32~kg de Mbounga fumé.
+
+\paragraph{Enrobage comestible :} L'enrobage est formulé à base de chitosane (2~\%), d'amidon de manioc (1~\%) et d'huile essentielle de girofle (0,16~\%), créant un film protecteur antimicrobien, antioxydant et barrière. Étapes : (1) préparation de la solution (cuve inox 50~L, 50~°C) ; (2) trempage du Mbounga fumé (30 secondes) ; (3) égouttage (10 minutes) ; (4) séchage à l'air libre ventilé (30 minutes) ; (5) conditionnement sous vide (sachets 500~g) ; (6) stockage (0-4~°C ou $-18$~°C). Durée de conservation : 60 à 90 jours à température ambiante, 6 à 8 mois à 4~°C, plus de 12 mois à $-18$~°C.
+
+% Figure : Diagramme de flux (image DP.png)
+Le diagramme de flux ci-dessous synthétise l'ensemble du processus, de la réception du Mbounga frais au conditionnement, en intégrant la préparation de la solution active d'enrobage.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{DP.png}
+\caption{Diagramme de production}
+\label{fig:diagramme_flux}
+\end{figure}
+
+\subsubsection*{2.3.2 Chronogramme d'activité}
+
+% Tableau V : Chronogramme de l'année 1
+\begin{table}[H]
+\centering
+\caption*{Tableau V : Chronogramme de l'année 1}
+\begin{tabular}{|p{4cm}|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Activité} & \multicolumn{12}{c|}{\textbf{Mois}} \\
+\hline
+& 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 \\
+\hline
+Étude de faisabilité & X & X & X & & & & & & & & & \\
+\hline
+Élaboration budget et collecte fonds & & & X & & & & & & & & & \\
+\hline
+Sélection fournisseurs & & & X & & & & & & & & & \\
+\hline
+Acquisition équipements & & & & X & X & & & & & & & \\
+\hline
+Installation locaux & & & & & X & & & & & & & \\
+\hline
+Recrutement personnel & & & & & & X & & & & & & \\
+\hline
+Préparation matières premières & & & & & & & X & & & & & \\
+\hline
+Production & & & & & & & & X & X & X & X & X \\
+\hline
+Commercialisation & & & & & & & & & X & X & X & X \\
+\hline
+Suivi et évaluation & & & & & & & & & & & & X \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection*{2.3.3 Personnel}
+
+% Tableau VI : Personnel et masse salariale
+\begin{table}[H]
+\centering
+\caption*{Tableau VI : Personnel et masse salariale}
+\begin{tabular}{|p{4cm}|c|c|}
+\hline
+\textbf{Poste} & \textbf{Nombre} & \textbf{Salaire mensuel (FCFA)} \\
+\hline
+Responsable production \& qualité & 1 & 100 000 \\
+\hline
+Technicien de fumage & 1 & 80 000 \\
+\hline
+Opérateurs polyvalents & 2 & 60 000 \\
+\hline
+Vendeur/comptable \& commercial & 1 & 80 000 \\
+\hline
+\textbf{Total} & \textbf{5} & \textbf{380 000 FCFA} \\
+\hline
+\end{tabular}
+\end{table}
+
+% --- 2.4 Étude financière ---
+\subsection*{2.4 Étude financière}
+
+\subsubsection*{2.4.1 Équipements de production et de bureau}
+
+% Tableau VII : Investissements en équipements
+\begin{table}[H]
+\centering
+\caption*{Tableau VII : Investissements en équipements}
+\begin{tabular}{|p{5cm}|c|r|r|}
+\hline
+\textbf{Poste} & \textbf{Qté} & \textbf{Prix unitaire} & \textbf{Total} \\
+\hline
+\multicolumn{4}{|c|}{\textbf{Fumage}} \\
+\hline
+Four Chorkor (construction) & 1 & 500 000 & 500 000 \\
+\hline
+Tables inox & 2 & 75 000 & 150 000 \\
+\hline
+Caisses plastiques & 10 & 5 000 & 50 000 \\
+\hline
+Balance 100~kg & 1 & 75 000 & 75 000 \\
+\hline
+Thermomètre digital & 1 & 25 000 & 25 000 \\
+\hline
+Racks refroidissement & 1 & 50 000 & 50 000 \\
+\hline
+Scelleuse sous vide & 1 & 300 000 & 300 000 \\
+\hline
+Couteaux, outils, EPI & 1 & 80 000 & 80 000 \\
+\hline
+Système eau + extincteur & 1 & 180 000 & 180 000 \\
+\hline
+\textbf{Sous-total fumage} & & & \textbf{1 410 000} \\
+\hline
+\multicolumn{4}{|c|}{\textbf{Enrobage}} \\
+\hline
+Cuve inox 50~L simple & 1 & 250 000 & 250 000 \\
+\hline
+Agitateur manuel & 1 & 50 000 & 50 000 \\
+\hline
+pH-mètre + tamis & 1 & 150 000 & 150 000 \\
+\hline
+Cuve trempage inox & 1 & 150 000 & 150 000 \\
+\hline
+Grille égouttage inox & 1 & 100 000 & 100 000 \\
+\hline
+Ventilateurs (séchage air libre) & 2 & 50 000 & 100 000 \\
+\hline
+Balance industrielle & 1 & 100 000 & 100 000 \\
+\hline
+Réfrigérateur/congélateur combiné & 1 & 1 200 000 & 1 200 000 \\
+\hline
+\textbf{Sous-total enrobage} & & & \textbf{2 100 000} \\
+\hline
+\multicolumn{4}{|c|}{\textbf{Bureau et aménagement}} \\
+\hline
+Mobilier, ordinateur, imprimante & 1 & 200 000 & 200 000 \\
+\hline
+Aménagement du local & 1 & 490 000 & 490 000 \\
+\hline
+Imprévus (5~\%) & 1 & 200 000 & 200 000 \\
+\hline
+\textbf{Sous-total} & & & \textbf{890 000} \\
+\hline
+\textbf{Total général} & & & \textbf{4 400 000} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection*{2.4.2 Intrants de production}
+
+% Tableau VIII : Intrants de production (année 1)
+\begin{table}[H]
+\centering
+\caption*{Tableau VIII : Intrants de production (année 1)}
+\begin{tabular}{|p{4cm}|r|r|r|}
+\hline
+\textbf{Désignation} & \textbf{Quantité} & \textbf{Prix unitaire} & \textbf{Total (FCFA)} \\
+\hline
+\multicolumn{4}{|c|}{\textbf{Matière première et énergie}} \\
+\hline
+Mbounga frais & 15 000 kg & 1 200 & 18 000 000 \\
+\hline
+Bois de fumage & 11 400 kg & 60 & 684 000 \\
+\hline
+Sel alimentaire & 300 kg & 300 & 90 000 \\
+\hline
+Eau et électricité & — & — & 300 000 \\
+\hline
+\multicolumn{4}{|c|}{\textbf{Ingrédients d'enrobage}} \\
+\hline
+Chitosane & 7 kg & 15 000 & 105 000 \\
+\hline
+Amidon de manioc & 3,5 kg & 1 000 & 3 500 \\
+\hline
+HE clou de girofle & 0,55 L & 60 000 & 33 000 \\
+\hline
+Acide lactique & 10,5 L & 5 000 & 52 500 \\
+\hline
+Glycérol & 3,5 L & 3 000 & 10 500 \\
+\hline
+\multicolumn{4}{|c|}{\textbf{Emballages}} \\
+\hline
+Sachets sous vide (500~g) & 20 400 & 50 & 1 020 000 \\
+\hline
+\textbf{TOTAL} & & & \textbf{20 298 500} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection*{2.4.3 Autres charges d'exploitation}
+
+% Tableau IX : Autres charges d'exploitation
+\begin{table}[H]
+\centering
+\caption*{Tableau IX : Autres charges d'exploitation}
+\begin{tabular}{|p{6cm}|c|c|c|}
+\hline
+\textbf{Libellé} & \textbf{Année 1} & \textbf{Année 2} & \textbf{Année 3} \\
+\hline
+Marketing et communication & 600 000 & 660 000 & 726 000 \\
+\hline
+Loyer local & 1 200 000 & 1 200 000 & 1 200 000 \\
+\hline
+Électricité et eau (base) & 1 000 000 & 1 000 000 & 1 000 000 \\
+\hline
+Maintenance & 500 000 & 550 000 & 605 000 \\
+\hline
+Fournitures de bureau & 300 000 & 300 000 & 300 000 \\
+\hline
+Téléphone et internet & 240 000 & 240 000 & 240 000 \\
+\hline
+Frais bancaires & 200 000 & 200 000 & 200 000 \\
+\hline
+Assurance & 300 000 & 300 000 & 300 000 \\
+\hline
+Transport et logistique & 300 000 & 330 000 & 363 000 \\
+\hline
+Certification et analyses & 500 000 & 500 000 & 500 000 \\
+\hline
+\textbf{Total} & \textbf{5 140 000} & \textbf{5 280 000} & \textbf{5 434 000} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection*{2.4.4 Fonds de roulement}
+
+% Tableau X : Besoin en fonds de roulement (2 mois)
+\begin{table}[H]
+\centering
+\caption*{Tableau X : Besoin en fonds de roulement (2 mois)}
+\begin{tabular}{|p{6cm}|c|c|c|}
+\hline
+\textbf{Désignation} & \textbf{Année 1} & \textbf{Année 2} & \textbf{Année 3} \\
+\hline
+Intrants de production (2 mois) & 3 383 000 & 3 721 000 & 4 094 000 \\
+\hline
+Charges d'exploitation (2 mois) & 857 000 & 880 000 & 906 000 \\
+\hline
+Salaires (2 mois) & 760 000 & 760 000 & 760 000 \\
+\hline
+\textbf{Besoin total} & \textbf{5 000 000} & \textbf{5 361 000} & \textbf{5 760 000} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection*{2.4.5 Coût du programme d'investissement}
+
+% Tableau XI : Coût total du projet
+\begin{table}[H]
+\centering
+\caption*{Tableau XI : Coût total du projet}
+\begin{tabular}{|p{6cm}|c|}
+\hline
+\textbf{Intitulé} & \textbf{Montant (FCFA)} \\
+\hline
+Investissement en équipements & 4 400 000 \\
+\hline
+Besoin en fonds de roulement (2 mois) & 5 000 000 \\
+\hline
+\textbf{Total} & \textbf{9 400 000} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection*{2.4.6 Prévision du chiffre d'affaires}
+
+% Tableau XII : Chiffre d'affaires prévisionnel sur 3 ans
+\begin{table}[H]
+\centering
+\caption*{Tableau XII : Chiffre d'affaires prévisionnel sur 3 ans — Mbounga fumé enrobé 500~g}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Année} & \textbf{Quantité (sachets)} & \textbf{PU (FCFA)} & \textbf{Total (FCFA)} \\
+\hline
+Année 1 & 20 400 & 2 000 & 40 800 000 \\
+\hline
+Année 2 & 22 440 & 2 000 & 44 880 000 \\
+\hline
+Année 3 & 24 684 & 2 000 & 49 368 000 \\
+\hline
+\textbf{Total 3 ans} & \textbf{---} & \textbf{---} & \textbf{135 048 000} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection*{2.4.7 Amortissement}
+
+% Tableau XIII : Amortissement des investissements
+\begin{table}[H]
+\centering
+\caption*{Tableau XIII : Amortissement des investissements}
+\begin{tabular}{|p{4cm}|r|c|r|}
+\hline
+\textbf{Investissement} & \textbf{Valeur} & \textbf{Durée} & \textbf{Annuité} \\
+\hline
+Four Chorkor & 500 000 & 13 ans & 38 462 \\
+\hline
+Équipements fumage & 910 000 & 5 ans & 182 000 \\
+\hline
+Équipements enrobage & 2 100 000 & 5 ans & 420 000 \\
+\hline
+Bureau & 200 000 & 5 ans & 40 000 \\
+\hline
+Aménagement local & 490 000 & 10 ans & 49 000 \\
+\hline
+\textbf{Total} & \textbf{4 200 000} & & \textbf{729 462} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection*{2.4.8 Compte d'exploitation — Année 1}
+
+% Tableau XIV : Compte d'exploitation — Année 1
+\begin{table}[H]
+\centering
+\caption*{Tableau XIV : Compte d'exploitation — Année 1}
+\begin{tabular}{|p{8cm}|c|c|}
+\hline
+\textbf{Désignation} & \textbf{Charges} & \textbf{Produits} \\
+\hline
+Chiffre d'affaires & & 40 800 000 \\
+\hline
+Consommations intermédiaires & 20 298 500 & \\
+\hline
+Charges du personnel & 4 560 000 & \\
+\hline
+Charges d'exploitation (dont loyer) & 5 140 000 & \\
+\hline
+Dotations aux amortissements & 729 462 & \\
+\hline
+\textbf{Total} & \textbf{30 727 962} & \textbf{40 800 000} \\
+\hline
+\multicolumn{2}{|c|}{\textbf{Résultat d'exploitation}} & \textbf{10 072 038} \\
+\hline
+\multicolumn{2}{|c|}{\textbf{Impôt sur les sociétés (1,1~\% du CA)}} & \textbf{448 800} \\
+\hline
+\multicolumn{2}{|c|}{\textbf{Cash-flow}} & \textbf{10 352 700} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection*{2.4.9 Compte d'exploitation des trois premières années}
+
+% Tableau XV : Compte d'exploitation — 3 premières années
+\begin{table}[H]
+\centering
+\caption*{Tableau XV : Compte d'exploitation — 3 premières années}
+\begin{tabular}{|p{5cm}|c|c|c|}
+\hline
+\textbf{Désignation} & \textbf{Année 1} & \textbf{Année 2} & \textbf{Année 3} \\
+\hline
+Chiffre d'affaires HT & 40 800 000 & 44 880 000 & 49 368 000 \\
+\hline
+Consommations intermédiaires & 20 298 500 & 22 328 350 & 24 561 185 \\
+\hline
+\textbf{Marge brute} & \textbf{20 501 500} & \textbf{22 551 650} & \textbf{24 806 815} \\
+\hline
+Charges d'exploitation & 5 140 000 & 5 280 000 & 5 434 000 \\
+\hline
+\textbf{Valeur ajoutée} & \textbf{15 361 500} & \textbf{17 271 650} & \textbf{19 372 815} \\
+\hline
+Impôts et taxes (1~\% CAHT) & 408 000 & 448 800 & 493 680 \\
+\hline
+Charges de personnel & 4 560 000 & 4 560 000 & 4 560 000 \\
+\hline
+\textbf{Excédent brut d'exploitation} & \textbf{10 393 500} & \textbf{12 262 850} & \textbf{14 319 135} \\
+\hline
+Amortissements & 729 462 & 729 462 & 729 462 \\
+\hline
+\textbf{Résultat d'exploitation} & \textbf{9 664 038} & \textbf{11 533 388} & \textbf{13 589 673} \\
+\hline
+Charges financières (emprunt 15~\%) & 423 000 & 423 000 & 423 000 \\
+\hline
+\textbf{Résultat courant avant impôt} & \textbf{9 241 038} & \textbf{11 110 388} & \textbf{13 166 673} \\
+\hline
+IS (30,8~\%) & 2 846 240 & 3 422 000 & 4 055 335 \\
+\hline
+\textbf{Résultat net} & \textbf{6 394 798} & \textbf{7 688 388} & \textbf{9 111 338} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection*{2.4.10 Taux de rentabilité interne (TRI)}
+
+Le TRI est calculé comme le rapport entre le bénéfice net moyen sur 3 ans et l'investissement total :
+
+\[
+\text{Bénéfice net moyen} = \frac{6\,394\,798 + 7\,688\,388 + 9\,111\,338}{3} = 7\,731\,508~\text{FCFA}
+\]
+
+\[
+\text{TRI} = \frac{7\,731\,508}{9\,400\,000} \times 100 = \mathbf{82,2~\%}
+\]
+
+Ce TRI de 82,2~\% est largement supérieur au taux de 15~\% exigé par le marché camerounais, confirmant la rentabilité du projet.
+
+\subsubsection*{2.4.11 Bilan d'ouverture}
+
+% Tableau XVI : Bilan d'ouverture
+\begin{table}[H]
+\centering
+\caption*{Tableau XVI : Bilan d'ouverture}
+\begin{tabular}{|p{3cm}|p{6cm}|c|}
+\hline
+\textbf{État} & \textbf{Désignation} & \textbf{Montant (FCFA)} \\
+\hline
+\textbf{Actif} & Investissements & 4 400 000 \\
+\hline
+& Fonds de roulement & 5 000 000 \\
+\hline
+& \textbf{Total actif} & \textbf{9 400 000} \\
+\hline
+\textbf{Passif} & Apport personnel (40~\%) & 3 760 000 \\
+\hline
+& Emprunt bancaire (30~\%) & 2 820 000 \\
+\hline
+& Subventions (30~\%) & 2 820 000 \\
+\hline
+& \textbf{Total passif} & \textbf{9 400 000} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection*{2.4.12 Plan de financement}
+
+% Tableau XVII : Plan de financement
+\begin{table}[H]
+\centering
+\caption*{Tableau XVII : Plan de financement}
+\begin{tabular}{|p{5cm}|c|c|}
+\hline
+\textbf{Source} & \textbf{Montant (FCFA)} & \textbf{Pourcentage} \\
+\hline
+Capitaux propres (promoteur et partenaires) & 3 760 000 & 40~\% \\
+\hline
+Emprunt bancaire & 2 820 000 & 30~\% \\
+\hline
+Subventions (CUD, MINADER, MINEPIA) & 2 820 000 & 30~\% \\
+\hline
+\textbf{Total} & \textbf{9 400 000} & \textbf{100~\%} \\
+\hline
+\end{tabular}
+\end{table}
+
+% --- 2.5 Analyse des risques ---
+\subsection*{2.5 Analyse des risques et mesures d'atténuation}
+
+% Tableau XVIII : Analyse FFMO
+\begin{table}[H]
+\centering
+\caption*{Tableau XVIII : Analyse FFMO}
+\small
+\begin{tabular}{|p{3.35cm}|p{3.35cm}|p{3.35cm}|p{3.35cm}|}
+\hline
+\textbf{Forces} & \textbf{Faiblesses} & \textbf{Menaces} & \textbf{Opportunités} \\
+\hline
+Technologie innovante unique & Dépendance au chitosane importé & Pénurie saisonnière de Mbounga & Demande croissante pour produits sains \\
+\hline
+Produit à longue conservation & Coût initial élevé & Concurrence des produits importés & Exportation vers CEMAC possible \\
+\hline
+Qualité sanitaire supérieure & Produit nouveau, à faire connaître & Fluctuation du prix du bois & Valorisation des déchets de crevettes \\
+\hline
+Localisation stratégique & & Coupures électriques & Partenariats avec supermarchés \\
+\hline
+\end{tabular}
+\end{table}
+
+\newpage
+
+% ============================================================
+% CHAPITRE 3 — MISE EN ŒUVRE DU PROJET
+% ============================================================
+\section*{TROISIÈME CHAPITRE : MISE EN ŒUVRE DU PROJET}
+
+\begin{landscape}
+\thispagestyle{empty}
+\subsection*{3.1 Cadre logique}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|p{5.5cm}|p{4cm}|p{3cm}|p{3cm}|p{2.5cm}|p{2.5cm}|}
+\hline
+\textbf{Objectifs} & \textbf{Résultats attendus} & \textbf{Activités} & \textbf{Moyens de vérification} & \textbf{Indicateurs} & \textbf{Hypothèses} \\
+\hline
+\multirow{3}{*}{\textbf{OS1 : Créer l'unité de production}} & Le four Chorkor est construit et opérationnel & Construction du four Chorkor & Factures, photos & Four construit (0/1/1) & Financement obtenu \\
+\cline{2-6}
+& La ligne d'enrobage est installée & Installation des équipements d'enrobage & Factures d'achat, PV de réception & Équipements installés (80~\%/100~\%) & Stabilité sociale \\
+\cline{2-6}
+& Le personnel est recruté et formé & Recrutement et formation du personnel & Contrats de travail, attestations & Personnel recruté (0/4/5) & Personnel qualifié disponible \\
+\hline
+\multirow{3}{*}{\textbf{OS2 : Produire 10,2~t/an}} & L'approvisionnement en MP est régulier & Approvisionnement en Mbounga frais et intrants & Bons de livraison, factures & Volume approvisionné (5/10,2~t) & Pêche régulière \\
+\cline{2-6}
+& Le fumage Chorkor est maîtrisé & Fumage au four Chorkor & Registre de production & Rendement (64~\%) & Qualité du poisson \\
+\cline{2-6}
+& La qualité est contrôlée & Contrôle qualité (HAP, microbiologie) & Rapports d'analyse & HAP conforme aux normes & Normes respectées \\
+\hline
+\multirow{3}{*}{\textbf{OS3 : Enrobage réussi}}& La solution d'enrobage est formulée & Préparation de la solution d'enrobage & Fiche technique, pH-mètre & Solution conforme (5,6~$\leq$~pH~$\leq$~6,0) & Intrants disponibles \\
+\cline{2-6}
+& L'enrobage et le séchage sont opérationnels & Trempage, égouttage, séchage 40°C & Registre de production & Durée conservation atteinte (60/90~j) & Efficacité de la formulation \\
+\cline{2-6}
+& Le produit est conditionné et vendu & Conditionnement sous vide et vente & Registre des ventes, factures & Ventes réalisées (5/10,2~t) & Demande soutenue \\
+\hline
+\end{tabular}
+\end{landscape}
+
+% --- 3.2 Équipe et organigramme ---
+\subsection*{3.2 Équipe et organigramme}
+
+L'équipe de mise en oeuvre du projet est structurée de manière fonctionnelle afin d'assurer une répartition claire des responsabilités. La coordination générale est assurée par le promoteur, tandis que les activités opérationnelles sont organisées autour de deux pôles complémentaires : le pôle production--qualité et le pôle administratif--commercial.
+
+Le pôle production--qualité prend en charge l'approvisionnement, le fumage au four Chorkor, l'enrobage, le conditionnement et le contrôle de la conformité sanitaire du produit fini. Le pôle administratif--commercial assure, quant à lui, la gestion comptable, le suivi des ventes, la prospection commerciale et la relation avec les clients. Cette organisation permet de garantir à la fois l'efficacité opérationnelle, la traçabilité des activités et la maîtrise de la qualité.
+
+% Figure : Organigramme fonctionnel
+\begin{figure}[H]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+    line/.style={draw=gray!70, line width=0.8pt},
+    box/.style={rectangle, minimum width=2.8cm, minimum height=1.05cm, align=center, text=white, font=\bfseries\scriptsize},
+    subbox/.style={rectangle, minimum width=2.25cm, minimum height=0.95cm, align=center, text=white, font=\bfseries\scriptsize}
+]
+\node[box, fill=black!60] (dg) at (0,4.2) {Direction\\générale};
+
+\node[box, fill=black!50] (dc) at (-5.3,1.4) {Direction\\commerciale};
+\node[box, fill=black!50] (dt) at (0,1.4) {Direction\\technique};
+\node[box, fill=black!50] (da) at (5.3,1.4) {Direction\\administrative};
+
+\node[subbox, fill=black!40] (vs) at (-6.55,-0.45) {Vente\\locale};
+\node[subbox, fill=black!40] (ve) at (-4.05,-0.45) {Vente\\partenaires};
+\node[subbox, fill=black!40] (et) at (-1.25,-0.45) {Fumage\\Chorkor};
+\node[subbox, fill=black!40] (fa) at (1.25,-0.45) {Enrobage et\\conditionnement};
+\node[subbox, fill=black!40] (ac) at (4.05,-0.45) {Achats et\\stocks};
+\node[subbox, fill=black!40] (pe) at (6.55,-0.45) {Comptabilité\\et personnel};
+
+\draw[line] (dg.south) -- (0,2.55);
+\draw[line] (0,2.55) -- (-5.3,2.55) -- (dc.north);
+\draw[line] (0,2.55) -- (dt.north);
+\draw[line] (0,2.55) -- (5.3,2.55) -- (da.north);
+
+\draw[line] (dc.south) -- (-5.3,0.35);
+\draw[line] (-5.3,0.35) -- (-6.55,0.35) -- (vs.north);
+\draw[line] (-5.3,0.35) -- (-4.05,0.35) -- (ve.north);
+
+\draw[line] (dt.south) -- (0,0.35);
+\draw[line] (0,0.35) -- (-1.25,0.35) -- (et.north);
+\draw[line] (0,0.35) -- (1.25,0.35) -- (fa.north);
+
+\draw[line] (da.south) -- (5.3,0.35);
+\draw[line] (5.3,0.35) -- (4.05,0.35) -- (ac.north);
+\draw[line] (5.3,0.35) -- (6.55,0.35) -- (pe.north);
+\end{tikzpicture}%
+}
+\caption{Organisation fonctionnelle et hiérarchique de MBOUNGA PRENIUM}
+\end{figure}
+
+% --- 3.3 Chronogramme et budget ---
+\subsection*{3.3 Chronogramme d'activités et budget}
+
+% Tableau XX : Chronogramme et budget
+\begin{table}[H]
+\centering
+\caption*{Tableau XX : Chronogramme et budget}
+\small
+\begin{tabular}{|p{1.7cm}|p{2.4cm}|r|r|r|p{2.6cm}|}
+\hline
+\textbf{Objectifs} & \textbf{Activités} & \textbf{Année 1} & \textbf{Année 2} & \textbf{Année 3} & \textbf{Responsable} \\
+\hline
+\multirow{3}{*}{OS1} & Four Chorkor & 500 000 & 0 & 0 & Responsable production \\
+\cline{2-6}
+& Ligne enrobage & 2 100 000 & 0 & 0 & Responsable production \\
+\cline{2-6}
+& Recrutement et formation & 300 000 & 200 000 & 200 000 & Directeur général \\
+\hline
+\multirow{2}{*}{OS2} & Achat matières premières & 20 298 500 & 22 328 350 & 24 561 185 & Responsable production \\
+\cline{2-6}
+& Production et fumage & 0 & 0 & 0 & Technicien de fumage \\
+\hline
+\multirow{2}{*}{OS3} & Formulation et contrôle & 200 000 & 220 000 & 242 000 & Resp. production (Resp. qualité) \\
+\cline{2-6}
+& Suivi et évaluation & 100 000 & 100 000 & 100 000 & Directeur général \\
+\hline
+\textbf{Budget par année} & & \textbf{23 498 500} & \textbf{22 848 350} & \textbf{25 103 185} & \\
+\hline
+\textbf{Budget total} & & \multicolumn{3}{c|}{\textbf{71 450 035}} & \\
+\hline
+\end{tabular}
+\end{table}
+
+% --- 3.4 Stratégies de communication ---
+\subsection*{3.4 Stratégies de communication}
+
+\textbf{Communication interne :} réunions hebdomadaires, tableaux de bord de production, formation continue aux techniques d'enrobage.
+
+\textbf{Communication externe :} site web et réseaux sociaux (Facebook, Instagram), dégustations en supermarchés, brochures mettant en avant l'innovation technologique (enrobage naturel), relations avec les médias locaux.
+
+\newpage
+
+% ============================================================
+% CHAPITRE 4 — SUIVI-ÉVALUATION DU PROJET
+% ============================================================
+\section*{QUATRIÈME CHAPITRE : SUIVI-ÉVALUATION DU PROJET}
+
+\subsection*{4.1 Plan de suivi}
+
+Une évaluation interne mensuelle sera effectuée sur la base du cadre logique, des indicateurs clés de performance (KPI) et du suivi des risques.
+
+\subsection*{4.2 Évaluation du projet}
+
+Une évaluation externe par un consultant sera réalisée en trois phases : baseline (début du projet), mi-parcours (18 mois) et finale (fin du projet).
+
+% ============================================================
+% CONCLUSION
+% ============================================================
+\section*{CONCLUSION}
+
+Le projet de création d'une entreprise de fumage de \textit{Ethmalosa fimbriata} à Youpwé présente une opportunité économique viable, avec un investissement total de 9,4~millions~FCFA, un chiffre d'affaires de 40,8~millions~FCFA dès la première année, un résultat net de 6,4~millions~FCFA et un TRI de 82,2~\%. La combinaison du four Chorkor et de l'enrobage comestible actif offre un avantage concurrentiel réel : un produit local de qualité sanitaire irréprochable, avec une durée de conservation de 60 à 90 jours, sans conservateur chimique, répondant à la demande croissante des consommateurs camerounais pour des aliments sains, naturels et locaux.
+
+% ============================================================
+% PERSPECTIVES
+% ============================================================
+\section*{PERSPECTIVES}
+
+\textbf{Lieu de soumission :} Ministère des Pêches, de l'Élevage et des Industries Animales (MINEPIA), Yaoundé.
+
+\textbf{Développements futurs :} Année 2 — production locale de chitosane à partir des déchets de crevettes ; Année 3 — certification pour l'exportation (CEMAC) ; Année 4 — extension à d'autres espèces (tilapia, silure) ; Année 5 — gamme de filets enrobés.
+
+
+% ============================================================
+% ANNEXES ET RÉFÉRENCES BIBLIOGRAPHIQUES
+% ============================================================
+
+\newpage
+\thispagestyle{plain}
+\begin{center}
+    {\bfseries\fontsize{14}{16}\selectfont ANNEXE I : DIAGRAMME DE PRODUCTION DE L'HUILE ESSENTIELLE DE CLOU DE GIROFLE}
+\end{center}
+
+\begin{center}
+\resizebox{0.78\textwidth}{!}{%
+\begin{tikzpicture}[node distance=1.5cm, auto]
+    \tikzstyle{process} = [rectangle, draw, minimum width=4.5cm, minimum height=0.9cm, text centered, draw=black, fill=white]
+    \tikzstyle{ingredient} = [ellipse, draw, minimum width=3.2cm, minimum height=1cm, text centered, draw=black, fill=white, line width=1.2pt]
+    \tikzstyle{secondary} = [ellipse, draw, dashed, minimum width=2.6cm, minimum height=0.8cm, text centered, draw=black, fill=white]
+    \tikzstyle{arrow} = [thick,->,>=stealth]
+
+    \node (clou) [ingredient] {Clou de girofle};
+    \node (distil) [process, below=of clou] {Hydrodistillation};
+    \node (eau) [secondary, left=of distil] {Eau distillée};
+    \node (hydrolat) [secondary, right=of distil] {Hydrolat};
+    \node (decant) [process, below=of distil] {Décantation};
+    \node (huile) [ingredient, below=of decant] {Huile essentielle};
+
+    \draw [arrow] (clou) -- (distil);
+    \draw [arrow] (eau) -- (distil);
+    \draw [arrow] (distil) -- (hydrolat);
+    \draw [arrow] (distil) -- (decant);
+    \draw [arrow] (decant) -- (huile);
+\end{tikzpicture}%
+}
+\end{center}
+
+\newpage
+\thispagestyle{plain}
+\begin{center}
+    {\bfseries\fontsize{14}{16}\selectfont ANNEXE II : DIAGRAMME DE PRODUCTION DU MILIEU DE CULTURE PDA}
+\end{center}
+
+\begin{center}
+\resizebox{0.72\textwidth}{!}{%
+\begin{tikzpicture}[node distance=1.2cm, auto]
+    \tikzstyle{process} = [rectangle, draw, minimum width=4.5cm, minimum height=0.9cm, text centered, draw=black, fill=white]
+    \tikzstyle{ingredient} = [ellipse, draw, minimum width=3.2cm, minimum height=1cm, text centered, draw=black, fill=white, line width=1.2pt]
+    \tikzstyle{secondary} = [ellipse, draw, dashed, minimum width=2.6cm, minimum height=0.8cm, text centered, draw=black, fill=white]
+    \tikzstyle{arrow} = [thick,->,>=stealth]
+
+    \node (patate) [ingredient] {Pomme de terre};
+    \node (decoct) [process, below=of patate] {Décoction};
+    \node (eau) [secondary, left=of decoct] {Eau distillée};
+    \node (filtr) [process, below=of decoct] {Filtration};
+    \node (rebuts) [secondary, right=of filtr] {Rebuts de chair};
+    \node (infuse) [ingredient, below=of filtr] {Infusé};
+    \node (melange) [process, below=of infuse] {Mélange / Ajustement};
+    \node (glucose) [secondary, left=of melange] {Glucose et Agar};
+    \node (steril) [process, below=of melange] {Stérilisation};
+    \node (pda) [ingredient, below=of steril] {Milieu PDA (liquide)};
+
+    \draw [arrow] (patate) -- (decoct);
+    \draw [arrow] (eau) -- (decoct);
+    \draw [arrow] (decoct) -- (filtr);
+    \draw [arrow] (filtr) -- (rebuts);
+    \draw [arrow] (filtr) -- (infuse);
+    \draw [arrow] (infuse) -- (melange);
+    \draw [arrow] (glucose) -- (melange);
+    \draw [arrow] (melange) -- (steril);
+    \draw [arrow] (steril) -- (pda);
+\end{tikzpicture}%
+}
+\end{center}
+
+\newpage
+\thispagestyle{plain}
+\begin{center}
+    {\bfseries\fontsize{14}{16}\selectfont ANNEXE III : DIAGRAMME DE PRODUCTION DU MILIEU DE CULTURE CEA}
+\end{center}
+
+\begin{center}
+\resizebox{0.72\textwidth}{!}{%
+\begin{tikzpicture}[node distance=1.1cm, auto]
+    \tikzstyle{process} = [rectangle, draw, minimum width=4.5cm, minimum height=0.8cm, text centered, draw=black, fill=white]
+    \tikzstyle{ingredient} = [ellipse, draw, minimum width=3.2cm, minimum height=1cm, text centered, draw=black, fill=white, line width=1.2pt]
+    \tikzstyle{secondary} = [ellipse, draw, dashed, minimum width=2.6cm, minimum height=0.8cm, text centered, draw=black, fill=white]
+    \tikzstyle{arrow} = [thick,->,>=stealth]
+
+    \node (coco) [ingredient] {Noix de coco};
+    \node (broyage) [process, below=of coco] {Broyage};
+    \node (eau) [secondary, left=of broyage] {Eau distillée};
+    \node (ebull) [process, below=of broyage] {Ébullition};
+    \node (filtr) [process, below=of ebull] {Filtration};
+    \node (tourteau) [secondary, right=of filtr] {Tourteau épuisé};
+    \node (extrait) [ingredient, below=of filtr] {Extrait aqueux};
+    \node (melange) [process, below=of extrait] {Mélange / Ajustement};
+    \node (agar) [secondary, left=of melange] {Agar};
+    \node (steril) [process, below=of melange] {Stérilisation};
+    \node (cea) [ingredient, below=of steril] {Milieu CEA (liquide)};
+
+    \draw [arrow] (coco) -- (broyage);
+    \draw [arrow] (eau) -- (broyage);
+    \draw [arrow] (broyage) -- (ebull);
+    \draw [arrow] (ebull) -- (filtr);
+    \draw [arrow] (filtr) -- (tourteau);
+    \draw [arrow] (filtr) -- (extrait);
+    \draw [arrow] (extrait) -- (melange);
+    \draw [arrow] (agar) -- (melange);
+    \draw [arrow] (melange) -- (steril);
+    \draw [arrow] (steril) -- (cea);
+\end{tikzpicture}%
+}
+\end{center}
+
+\newpage
+\thispagestyle{plain}
+% ============================================================
+% ANNEXE IV — PDF externe fourni par l'utilisateur
+% ============================================================
+% Cette annexe est placée immédiatement après l'Annexe III, comme demandé.
+% Le fichier PDF contient déjà son propre titre : « ANNEXE IV ».
+% Pour conserver un fichier PARTIE2.tex clair et modulaire, le PDF reste
+% un support externe appelé par un chemin relatif au dossier du projet.
+\includepdf[
+    pages=1,
+    pagecommand={\thispagestyle{plain}},
+    width=\textwidth
+]{prism-uploads/annexe4.pdf}
+
+\newpage
+\section*{RÉFÉRENCES BIBLIOGRAPHIQUES}
+
+{\small
+\begin{itemize}
+    \item Abdel-Naeem, H. H. S., Sallam, K. I., \& Malak, N. M. L. (2021). Improvement of the microbial quality, antioxidant activity, phenolic and flavonoid contents, and shelf life of smoked herring (Clupea harengus) during frozen storage by using chitosan edible coating. Food Control , 130, 108317. DOI: 10.1016/j.foodcont.2021.108317
+    \item Achar, P. N., Quyen, P., Adukwu, E. C., Sharma, A., Msimanga, H. Z., Nagaraja, H., \& Sreenivasa, M. Y. (2020). Investigation of the Antifungal and Anti-Aflatoxigenic Potential of Plant-Based Essential Oils against Aspergillus flavus in Peanuts. Journal of Fungi , 6(4), 383. DOI: 10.3390/jof6040383
+    \item Adeyeye, S. A. O., Oyewole, O. B., Obadina, A. O., \& Omemu, A. M. (2015). Influence of smoking method on quality of traditional smoked Bonga shad (Ethmalosa frimbriata) fish from Lagos State, Nigeria. African Journal of Food Science , 9(4), 200-207. DOI: 10.5897/ajfs2014.1250
+    \item Alma, M. H., Ertaş, M., Nitz, S., \& Kollmannsberger, H. (2007). Chemical composition and content of essential oil from the bud of cultivated Turkish clove (Syzygium aromaticum L.). BioResources , 2(2), 265-269. DOI: 10.15376/biores.2.2.265-269
+    \item Bullerman, L. B., Lieu, F. Y., \& Seier, S. A. (1977). Inhibition of Growth and Aflatoxin Production by Cinnamon and Clove Oils. Cinnamic Aldehyde and Eugenol. Journal of Food Science , 42(4), 1107–1109. DOI: 10.1111/j.1365-2621.1977.tb12677.x
+    \item Chaieb, K., Hajlaoui, H., Zmantar, T., Kahla-Nakbi, A. B., Rouabhia, M., Mahdouani, K., et al. (2007). The chemical composition and biological activity of clove essential oil, Eugenia caryophyllata (Syzygium aromaticum L. Myrtaceae): a short review. Phytother Res. , 21(6), 501-506. DOI: 10.1002/ptr.2124
+    \item Chee, H. Y., \& Lee, M. H. (2007). Antifungal Activity of Clove Essential Oil and its Volatile Vapour Against Dermatophytic Fungi. Mycobiology , 35(4), 241. DOI: 10.4489/myco.2007.35.4.241
+    \item Dyer, S. K., \& McCammon, S. (1994). Detection of toxigenic isolates of Aspergillus flavus and related species on coconut cream agar. Journal of Applied Bacteriology , 76(1), 75–83. DOI: 10.1111/j.1365-2672.1994.tb04418.x
+    \item Emir Çoban, Ö., Patir, B., \& Yilmaz, Ö. (2014). Protective effect of essential oils on the shelf life of smoked and vacuum packed rainbow trout (Oncorhynchus mykiss W.1792) fillets. Journal of Food Science and Technology , 51(10), 2741–2747. DOI: 10.1007/s13197-012-0795-8
+    \item Espinel-Ingroff, A., et al. (2002). Testing conditions for determination of minimum fungicidal concentrations of new and established antifungal agents for Aspergillus spp.: NCCLS collaborative study. Journal of Clinical Microbiology , 40(9), 3204–3208. DOI: 10.1128/jcm.40.9.3204-3208.2002
+    \item Espinel-Ingroff, A., et al. (2010). Wild-type MIC distributions and epidemiological cutoff values for the triazoles and six Aspergillus spp. for the CLSI broth microdilution method (M38-A2 document). Journal of Clinical Microbiology , 48(9), 3251–3257. DOI: 10.1128/jcm.00536-10
+    \item Espinel-Ingroff, A., et al. (2011). Wild-type MIC distributions and epidemiological cutoff values for amphotericin B and Aspergillus spp. for the CLSI broth microdilution method (M38-A2 document). Antimicrobial Agents and Chemotherapy , 55(11), 5150–5154. DOI: 10.1128/aac.00686-11
+    \item Fasoyiro, S. B. (2014). The value and utilization of spice plants in tropical Africa. J Agric Food Inf. , 15(2), 105-120. DOI: 10.1080/10496505.2014.888945
+    \item Gonçalves, S. S., Stchigel, A. M., Cano, J. F., Godoy-Martinez, P., Colombo, A. L., \& Guarro, J. (2013). In vitro antifungal susceptibility of clinically relevant species belonging to Aspergillus section Flavi. Antimicrobial Agents and Chemotherapy , 57(4), 1944–1947. DOI: 10.1128/aac.01902-12
+    \item Haro-González, J. N., Castillo-Herrera, G. A., Martínez-Velázquez, M., \& Espinosa-Andrews, H. (2021). Clove essential oil (Syzygium aromaticum L. Myrtaceae): extraction, chemical composition, food applications, and essential bioactivity for human health. Molecules , 26(21), 6387. DOI: 10.3390/molecules26216387
+    \item Hasan, M., Khaldun, I., Zatya, I., Rusman, R., \& Nasir, M. (2022). Facile fabrication and characterization of an economical active packaging film based on corn starch–chitosan biocomposites incorporated with clove oil. Journal of Food Measurement and Characterization , 17(1), 306-316. DOI: 10.1007/s11694-022-01616-7
+    \item Hussain, Md. A., Sumon, T. A., Mazumder, S. K., et al. (2021). Essential oils and chitosan as alternatives to chemical preservatives for fish and fisheries products: A review. Food Control , 129, 108244. DOI: 10.1016/j.foodcont.2021.108244
+    \item Jairoce, C. F., Teixeira, C. M., Nunes, C. F. P., Nunes, A. M., Pereira, C. M. P., \& Garcia, F. R. M. (2016). Insecticide activity of clove essential oil on bean weevil and maize weevil. Revista Brasileira de Engenharia Agrícola e Ambiental , 20(1), 72-77. DOI: 10.1590/1807-1929/agriambi.v20n1p72-77
+    \item Jayashree, T., \& Subramanyam, C. (1999). Antiaflatoxigenic activity of eugenol is due to inhibition of lipid peroxidation. Letters in Applied Microbiology , 28(3), 179–183. DOI: 10.1046/j.1365-2672.1999.00512.x
+    \item Jirovetz, L., Buchbauer, G., Stoilova, I., Stoyanova, A., Krastanov, A., \& Schmidt, E. (2006). Chemical Composition and Antioxidant Properties of Clove Leaf Essential Oil. Journal of Agricultural and Food Chemistry , 54(17), 6303–6307. DOI: 10.1021/jf060608c
+    \item Kaur, K., Kaushal, S., \& Arora, R. (2019). Chemical composition, antioxidant and antifungal potential of clove (Syzygium aromaticum) essential oil, its major compound and its derivatives. J Essent Oil Bear Plants , 22(5), 1195-1217. DOI: 10.1080/0972060X.2019.1688689
+    \item Kneale, M., Bartholomew, J. S., Davies, E., \& Denning, D. W. (2016). Global access to antifungal therapy and its variable cost. Journal of Antimicrobial Chemotherapy , 71(12), 3599–3606. DOI: 10.1093/jac/dkw325
+    \item Kouidhi, B., Zmantar, T., \& Bakhrouf, A. (2010). Anticariogenic and cytotoxic activity of clove essential oil (Eugenia caryophyllata) against a large number of oral pathogens. Annals of Microbiology , 60(4), 599-604. DOI: 10.1007/s13213-010-0092-6
+    \item Kumar Pandey, V., Shams, R., Singh, R., Dar, A. H., Pandiselvam, R., Rusu, A. V., \& Trif, M. (2022). A comprehensive review on clove (Caryophyllus aromaticus L.) essential oil and its significance in the formulation of edible coatings for potential food applications. Frontiers in Nutrition , 9. DOI: 10.3389/fnut.2022.987674
+    \item Lin, L., Peng, S., Shi, C., Li, C., Hua, Z., \& Cui, H. (2022). Preparation and characterization of cassava starch/sodium carboxymethyl cellulose edible film incorporating apple polyphenols. International Journal of Biological Macromolecules , 212, 155-164. DOI: 10.1016/j.ijbiomac.2022.05.121
+    \item Manavathu, E. K., Cutright, J. L., \& Chandrasekar, P. H. (1998). Comparison of the in-vitro activity of voriconazole (UK-109,496), itraconazole and amphotericin B against clinical isolates of Aspergillus fumigatus. J Antimicrob Chemother. , 42(4), 531-534. DOI: 10.1093/jac/42.4.531
+    \item Nirmal, N. P., Santivarangkna, C., Rajput, M. S., \& Benjakul, S. (2020). Trends in shrimp processing waste utilization: An industrial prospective. Trends in Food Science \& Technology , 103, 20-35. DOI: 10.1016/j.tifs.2020.07.001
+    \item NM, J., RM, R., G, G., Maliakel, B., D, S., \& IM, K. (2015). Au-delà du goût : un extrait dé-aromatisé riche en polyphénol de bourgeons de clou de girofle (Syzygium aromaticum L) comme nouvel ingrédient antioxydant alimentaire. Nourriture \& Fonction , 6(10), 3373–3382. DOI: 10.1039/c5fo00682a
+    \item Oakley, K. L., Moore, C. B., \& Denning, D. W. (1998). In-vitro activity of voriconazole against Aspergillus spp. and comparison with itraconazole and amphotericin B. Journal of Antimicrobial Chemotherapy , 42(1), 91–94. DOI: 10.1093/jac/42.1.91
+    \item Oliveira, R. C., Carvajal-Moreno, M., Mercado-Ruaro, P., Rojo-Callejas, F., \& Correa, B. (2020). Essential oils trigger an antifungal and anti-aflatoxigenic effect on Aspergillus flavus via the induction of apoptosis-like cell death and gene regulation. Food Control , 110, 107038. DOI: 10.1016/j.foodcont.2019.107038
+    \item Pinto, E., Vale-Silva, L., Cavaleiro, C., \& Salgueiro, L. (2009). Antifungal activity of the clove essential oil from Syzygium aromaticum on Candida, Aspergillus and dermatophyte species. Journal of Medical Microbiology , 58(11), 1454–1462. DOI: 10.1099/jmm.0.010538-0
+    \item Qin, Y. L., Zhang, S. B., Ding, W. Z., et al. (2023). The effect of volatile compounds of Syzygium aromaticum flower buds against Aspergillus flavus growth on wheat grain at postharvest stage. Food Control , 145, 109450. DOI: 10.1016/j.foodcont.2022.109450
+    \item Sameza, M. L., Nguemnang Mabou, L. C., Tchameni, S. N., et al. (2016a). Evaluation of Clove Essential Oil as a Mycobiocide Against Rhizopus stolonifer and Fusarium solani, Tuber Rot Causing Fungi in Yam (Dioscorea rotundata Poir.). Journal of Phytopathology , 164(7-8), 433-440. DOI: 10.1111/jph.12468
+    \item Sameza, M. L., Tchameni, S. N., Dongmo, A. E. J., Jazet, P. M. D., \& Tchoumbougnang, F. (2016b). Growth inhibition of the stored fish (Ethmalosa fimbriata) fungus Aspergillus flavus, exposed to extracted essential oils from Callistemon citrinus and Ocimum canum. African Journal of Microbiology Research , 10(30), 1164–1172. DOI: 10.5897/ajmr2016.8028
+    \item Santamarina, M. P., Roselló, J., Giménez, S., \& Blázquez, M. A. (2016). Commercial Laurus nobilis L. and Syzygium aromaticum L. Merr. \& Perry essential oils against post-harvest phytopathogenic fungi on rice. LWT , 65, 325–332. DOI: 10.1016/j.lwt.2015.08.040
+    \item Sinha, K. K., Sinha, A. K., \& Prasad, G. (1993). The effect of clove and cinnamon oils on growth of and aflatoxin production by Aspergillus flavus. Letters in Applied Microbiology , 16(3), 114–117. DOI: 10.1111/j.1472-765x.1993.tb01373.x
+    \item Soares, N. M., Mendes, T. S., \& Vicente, A. A. (2013). Effect of chitosan-based solutions applied as edible coatings and water glazing on frozen salmon preservation – A pilot-scale study. Journal of Food Engineering , 119(2), 316-323. DOI: 10.1016/j.jfoodeng.2013.05.018
+    \item Vieira, B. B., Mafra, J. F., Bispo, A. S. da R., et al. (2019). Combination of chitosan coating and clove essential oil reduces lipid oxidation and microbial growth in frozen stored tambaqui (Colossoma macropomum) fillets. LWT , 116, 108546. DOI: 10.1016/j.lwt.2019.108546
+    \item Viuda-Martos, M., Ruiz-Navajas, Y., Fernández-López, J., \& Pérez-Álvarez, J. A. (2007). Antifungal Activities of Thyme, Clove and Oregano Essential Oils. Journal of Food Safety , 27(1), 91-101. DOI: 10.1111/j.1745-4565.2007.00063.x
+    \item Waller, J. M., Siti, R., \& Sastraatmadja, I. (1975). Sumatra disease of cloves in Indonesia. PANS Pest Artic News Summ. , 21(2), 141-154. DOI: 10.1080/09670877509411385
+    \item Wildfeuer, A., Seidl, H. P., Paule, I., \& Haberreiter, A. (1998). In vitro evaluation of voriconazole against clinical isolates of yeasts, moulds and dermatophytes in comparison with itraconazole, ketoconazole, amphotericin B and griseofulvin. Mycoses , 41(7-8), 309–319. DOI: 10.1111/j.1439-0507.1998.tb00344.x
+    \item Wu, C. J., Wang, H. C., Lee, J. F., et al. (2018). Comparison of the Sensititre YeastOne and CLSI M38-A2 microdilution methods in determining the activity of amphotericin B, itraconazole, voriconazole, and posaconazole against Aspergillus species. J Clin Microbiol. , 56(9), e00780-18. DOI: 10.1128/jcm.00780-18
+    \item Wulandari, E., Suryantini, A., Irham, \& Mulyo, J. H. (2019). Revitalization of cloves cultivation in Central Java, Indonesia. IOP Conf Ser Earth Environ Sci. , 314(1), 012085. DOI: 10.1088/1755-1315/314/1/012085
+    \item Xing, Y., Xu, Q., Li, X., Che, Z., \& Yun, J. (2011). Antifungal Activities of Clove Oil Against Rhizopus nigricans, Aspergillus flavus and Penicillium citrinum In Vitro and in Wounded Fruit Test. Journal of Food Safety , 32(1), 84–93. DOI: 10.1111/j.1745-4565.2011.00347.x
+    \item Yayi Ladekan, E., Koudoro, Y., Chabi Sacca, B. F., et al. (2012). Chemical and biological investigations of Syzygium aromaticum L. essential oil from Benin. Int J Biol Chem Sci. , 6(3), 1363-1373. DOI: 10.4314/ijbcs.v6i3.37
+    \item Yu, D., Wu, L., Regenstein, J. M., et al. (2019). Recent advances in quality retention of non-frozen fish and fishery products: A review. Critical Reviews in Food Science and Nutrition , 60(10), 1747-1759. DOI: 10.1080/10408398.2019.1596067
+\end{itemize}
+}
+
+
+% ============================================================
+% FIN DU CONTENU DE LA PARTIE II
+% ============================================================
+
+% La commande suivante ferme le document seulement en mode autonome.
+\PARTIEIIENDDOCUMENT

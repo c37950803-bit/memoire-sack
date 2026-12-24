@@ -1,0 +1,90 @@
+﻿# MISSION : NORMALISATION TYPOGRAPHIQUE ET MISE EN PAGE DU MÉMOIRE
+
+Tu es un expert en typographie universitaire, mise en page éditoriale et mise en conformité de documents scientifiques (Word et LaTeX). 
+Ta tâche consiste exclusivement à corriger la mise en forme et la mise en page du présent mémoire (du préambule jusqu'à la fin du corps de texte), en traitant les polices, les interlignes, les marges et la hiérarchie des titres.
+
+---
+
+## 1. ÉTAT ACTUEL DU MANUSCRIT (LE DIAGNOSTIC)
+
+Le document présente des ruptures systématiques avec les normes de mise en page académique :
+
+1. **Infraction globale sur la police (détectée dans le préambule) :**
+   - Le correcteur a formellement annoté dans le préambule : *« Times New Roman 12, la police n'a pas été respectée »*.
+   - Le document compilé utilise la police par défaut de LaTeX (Computer Modern / Latin Modern) au lieu du **Times New Roman**.
+   - Le préambule (Dédicaces, Remerciements, Listes, Résumé, Abstract) ainsi que les cellules de tableaux présentent des polices hétérogènes (souvent 9, 10 ou 11 pt).
+
+2. **Non-respect de l'interligne 1,5 :**
+   - L'ensemble du préambule (notamment les Remerciements, le Résumé et l'Abstract) et la totalité du texte courant sont composés en **interligne simple (1,0)**.
+   - Les lignes sont trop denses, ce qui nuit à la lisibilité et viole le règlement académique.
+
+3. **Anarchie des marges (Violation de la règle des 2,5 cm) :**
+   - Les marges latérales du texte courant sont trop larges (environ 3,5 à 4 cm par défaut), réduisant la justification centrale.
+   - Les grands tableaux débordent largement dans les marges latérales (moins de 1,5 cm de marge restante).
+   - Les marges supérieures au début de chaque chapitre sont démesurées (blancs de 5 à 6 cm avant le titre).
+
+4. **Hiérarchie et casse des titres non conformes :**
+   - Les titres de chapitres sont en taille disproportionnée (18 à 22 pt) et écrits en bas de casse ou majuscules partielles (*ex. : « Chapitre I Revue de la Littérature »*), au lieu d'être en 14 pt, capitales et gras.
+   - Les titres du préambule (*Remerciements*, *Table des Matières*, *Résumé*...) ne suivent pas la même hiérarchie.
+   - Les sous-titres alternent entre différentes graisses et corps au lieu d'un format standard 12 pt gras minuscules.
+
+5. **Débordement des listes préliminaires :**
+   - La Liste des tableaux déborde sur une seconde page pour une unique ligne à cause d'espacements verticaux mal réglés, et présente des collages de texte sans espace (*ex. : « Tableau XVIIBesoin »*).
+
+6. **Anomalie de pagination :**
+   - La page de transition ouvrant la Partie I (Titre de recherche) affiche un numéro de page en bas, alors qu'elle doit être non paginée.
+
+---
+
+## 2. SPÉCIFICATIONS CIBLES : CE QUE L'ON VEUT (RÈGLES STRICTES)
+
+Applique et configure rigoureusement les paramètres suivants sur l'ensemble du fichier (préambule et corps de texte) :
+
+### A. POLICE ET CORPS
+- **Police unique obligatoire :** **Times New Roman** appliquée à l'intégralité absolue du document (titres, préambule, texte courant, en-têtes, tableaux, légendes, annexes).
+  *(Sous LaTeX : charger impérativement `\usepackage{newtxtext,newtxmath}` ou `\usepackage{mathptmx}` pour éradiquer Computer Modern).*
+- **Titres de premier niveau (Chapitres et titres du Préambule) :**
+  - Appliquer : **Times New Roman, 14 pt, GRAS, LETTRES CAPITALES**.
+  - Concerne : *DÉDICACES, REMERCIEMENTS, TABLE DES MATIÈRES, RÉSUMÉ, ABSTRACT, CHAPITRE I : REVUE DE LA LITTÉRATURE, CHAPITRE II : MATÉRIEL ET MÉTHODES, CHAPITRE III : RÉSULTATS ET DISCUSSION, CHAPITRE 1 : PRÉSENTATION DU PROJET, CHAPITRE 2 : ANALYSE DE LA FAISABILITÉ, etc.*
+- **Sous-titres (tous niveaux : I.1, I.1.1, 1.2, 2.3.1...) :**
+  - Appliquer : **Times New Roman, 12 pt, GRAS, minuscules** (seule l'initiale en majuscule).
+- **Corps de texte / paragraphes :**
+  - Appliquer : **Times New Roman, 12 pt, minuscules simples, non gras**.
+
+### B. MARGES
+- Configurer les marges à exactement **2,5 cm** sur les 4 côtés :
+  - Marge Haut : **2,5 cm**
+  - Marge Bas : **2,5 cm**
+  - Marge Gauche : **2,5 cm**
+  - Marge Droite : **2,5 cm**
+- Supprimer les blancs verticaux artificiels en tête de chapitre pour caler le début du titre à 2,5 cm du bord supérieur.
+- Ajuster la largeur des grands tableaux pour qu'ils s'inscrivent strictement dans les limites de la zone d'impression (largeur maximale = 16 cm).
+
+### C. INTERLIGNE ET ALIGNEMENT
+- **Interligne :** Régler strictement sur **1,5 ligne** sur tout le document :
+  - Dans tout le préambule : *Dédicaces*, *Remerciements*, *Résumé*, *Abstract*.
+  - Dans tout le corps de texte : de l'*Introduction Générale* jusqu'à la *Conclusion*.
+- **Alignement :** **Texte justifié** (à gauche et à droite) pour tous les paragraphes.
+- **Alinéa / Retrait de première ligne :** 0,75 cm à 1 cm au début de chaque paragraphe.
+- **Espacement inter-paragraphes :** Espacement avant = **0 pt**, Espacement après = **6 pt** (interdire les doubles retours à la ligne vides qui créent des trous verticaux).
+
+### D. FORMATAGE DES LISTES ET OBJETS DU PRÉAMBULE
+- **Règle d'or :** **Chaque liste doit tenir sur une seule page.**
+- **Liste des tableaux :** Réduire l'interligne localement (1,15) si nécessaire pour faire tenir toute la liste sur une seule page. Insérer un espace insécable régulier après chaque numéro (*Tableau XVII. Titre*). Numérotation obligatoire en chiffres romains majuscules.
+- **Liste des abréviations :** Ordre alphabétique strict. Mettre obligatoirement en *italique* les définitions ou abréviations issues d'une langue étrangère (*ex. : ANOVA : Analysis of Variance*).
+- **Résumé et Abstract :** Formatés chacun en **un seul paragraphe compact**, en interligne 1,5, justifié, sur une seule page, avec leurs 6 mots-clés en bas.
+
+### E. PAGINATION ET PAGES DE TRANSITION
+- **Position des numéros :** Centrés en bas de page.
+- **Chiffres romains minuscules (i, ii, iii...) :** De la dédicace jusqu'à l'abstract.
+- **Chiffres arabes (1, 2, 3...) :** De l'Introduction Générale jusqu'à la dernière page.
+- **Page de titre de la Partie I (Titre de recherche) :** Doit être **TOTALEMENT NON PAGINÉE** (aucun numéro affiché).
+- **Page de transition Partie II / Faits saillants :** Calibrée pour tenir sur **une seule page**.
+
+---
+
+## 3. RÉSULTAT ATTENDU
+
+Fournis :
+1. Les paramètres et déclarations de code exacts (commandes LaTeX du préambule ou styles Word) permettant de verrouiller Times New Roman 12, interligne 1,5 et marges 2,5 cm.
+2. La structure de formatage détaillée sous-partie par sous-partie (du préambule à la fin), indiquant pour chaque élément (titre, paragraphe, tableau, légende) le corps exact (pt), la graisse, la casse et l'interligne à appliquer.

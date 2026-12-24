@@ -1,0 +1,41 @@
+\documentclass[12pt, a4paper, oneside]{book}
+
+% --- ÉTAPE 1: CHARGEMENT DE TOUTES NOS RÈGLES DE MISE EN PAGE ---
+\input{configuration.tex}
+
+% --- ÉTAPE 2: DÉBUT DU DOCUMENT ---
+\begin{document}
+
+% --- PARTIE A : PAGES LIMINAIRES ---
+\frontmatter 
+\input{pages_preliminaires.tex}
+
+% --- PARTIE B : CORPS DU MÉMOIRE ---
+\mainmatter
+\pagestyle{fancy}  % Réactive les numéros de page (désactivés par certification.tex)
+\include{introduction_generale}
+\include{chapitre1}
+\include{chapitre2}
+\include{chapitre3}
+
+% --- PARTIE II : PROJET PROFESSIONNEL ---
+% Page de titre centrée (remplace \part{...} comme demandé dans consigne 1)
+\newpage
+\begin{center}
+    {\large\bfseries\uppercase{PARTIE II : PROJET PROFESSIONNEL}}\\[1.5cm]
+    {\large\bfseries\uppercase{TITRE DU PROJET}}\\[1cm]
+    {\large Création d'une entreprise de fumage de \textit{Ethmalosa fimbriata} à Bibundi, Idenau, Cameroun}
+\end{center}
+\vfill
+\newpage
+\setcounter{chapter}{0}  % Réinitialise le compteur de chapitres pour la Partie II
+\renewcommand{\thechapter}{\arabic{chapter}}  % Numérotation arabe (2.4.6 au lieu de II.4.6)
+\pagestyle{fancy}  % Rétablit le style avec numéros de page
+\addcontentsline{toc}{part}{PARTIE II : PROJET PROFESSIONNEL}  % Maintient l'entrée dans la TdM
+\input{partie2_contenu}
+\include{annexes}
+
+% --- INCLUSION DE main.pdf À LA FIN (Instruction a.txt) ---
+\includepdf[pages=-]{main.pdf}
+
+\end{document}

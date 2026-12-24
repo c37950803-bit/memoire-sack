@@ -1,0 +1,498 @@
+% --- PHASE 1 : PAGES SANS AUCUN NUMÉRO (INCLUSION DE COUVERTURE.PDF) ---
+\hypersetup{pageanchor=false}
+\includepdf[pages={-}]{couverture_new.pdf}
+
+% --- PHASE 2 : FICHE DE CERTIFICATION DE L'ORIGINALITÉ DU TRAVAIL ---
+\input{certification.tex}
+
+% --- PHASE 2 bis : FICHE DE CERTIFICATION DES CORRECTIONS APRÈS SOUTENANCE ---
+% Corps inséré EN LIGNE (consigne.txt, point 1). Le préambule du bloc fourni
+% (documentclass, geometry, newtxtext, ouvertures et fermetures de document)
+% est volontairement retiré : il casserait la compilation du mémoire.
+% Mise en page calquée sur certification.tex : \pagestyle{empty}, \parskip 0 pt
+% puis restauration à 6 pt en fin de fiche. Seul écart : \enlargethispage porté à
+% 1,6 cm et écarts de signature réduits de 0,7 à 0,6 cm pour tenir en UNE page.
+\newpage
+\pagestyle{empty}
+\enlargethispage{1.6cm} % Marge de manœuvre renforcée : le dernier « Le ..... » (Visa Chef d'Établissement) débordait sur une 2ᵉ page
+\setlength{\parskip}{0pt} % Fiche hors règles générales : annule les 6 pt automatiques entre paragraphes
+
+\begin{center}
+    {\large \textbf{Fiche de Certification des Corrections après Soutenance}}
+\end{center}
+
+\vspace{0.35cm}
+
+\noindent Je soussigné \textbf{SACK Samuel Fils}, matricule \textbf{23H00019} atteste que le présent Mémoire de Stage d'Insertion Professionnelle a été corrigé conformément aux recommandations des membres du jury.
+
+\vspace{0.4cm}
+
+% --- Auteur (Centré) : le nom est sous l'intitulé, la place de signer est sous le nom ---
+\begin{center}
+    \textbf{Nom et signature de l'Auteur}\\[2mm]
+    \textbf{SACK Samuel Fils}\\[0.6cm]
+    Le ...................................................
+\end{center}
+
+\vspace{0.25cm}
+
+% --- Rangée d'encadrement (2 colonnes) : Rapporteur | Membres ---
+\noindent\begin{minipage}[t]{0.48\textwidth}
+    \textbf{Signature du Rapporteur}\\[3mm]
+    \textbf{Dr TCHABONG Sammuel Raymond}\\[0.6cm]
+    Le ...................................................
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \textbf{Signature des Membres}\\[3mm]
+    \textbf{Dr DJEUACHI TCHUITCHEU Huguette Lesly}\\[0.6cm]
+    Le ...................................................\\[4mm]
+    \textbf{Igr NGOUZON NGUEFACK Hardy Vanelle}\\[0.6cm]
+    Le ...................................................
+\end{minipage}
+
+\vspace{0.3cm}
+
+% --- Président (Centré) ---
+\begin{center}
+    \textbf{Signature du Président}\\[2mm]
+    \textbf{Pr TCHOUMBOUGNANG François}\\[0.6cm]
+    Le ...................................................
+\end{center}
+
+\vspace{0.15cm}
+
+% --- Visa Chef de Département (Centré) ---
+\begin{center}
+    \textbf{Visa du Chef de Département}\\[2mm]
+    \textbf{Pr TCHOUMBOUGNANG François}\\[0.6cm]
+    Le ...................................................
+\end{center}
+
+\vspace{0.15cm}
+
+% --- Visa Chef d'Établissement (Centré) ---
+\begin{center}
+    \textbf{Visa du Chef d'Établissement}\\[2mm]
+    \textbf{Pr TOMEDI EYANGO Minette épouse TABI ABODO}\\[0.6cm]
+    Le ...................................................
+\end{center}
+
+% --- Fin de la fiche : on rend l'espacement inter-paragraphes au reste du document (6 pt) ---
+\setlength{\parskip}{6pt}
+
+\newpage
+\pagestyle{fancy} % Rétablit les numéros de page (romains) après les fiches de certification
+
+% --- PHASE 3 : TABLE DES MATIÈRES (SANS NUMÉROTATION) ---
+
+\hypersetup{pageanchor=true}
+\pagenumbering{gobble}
+\tableofcontents
+\clearpage
+\pagenumbering{roman}
+\setcounter{page}{1}
+% Le titre "Dédicaces" n'apparaît pas visuellement sur la page
+% mais reste bien référencé dans la Table des Matières via \addcontentsline
+\addcontentsline{toc}{chapter}{DÉDICACES}
+
+\begin{center}
+{\large \textbf{DÉDICACE À MA MÈRE}}\\[1.5cm]
+{\large \textbf{\textit{SACK Jacqueline Fidèle}}}
+\end{center}
+
+\newpage
+\chapter*{REMERCIEMENTS}
+\addcontentsline{toc}{chapter}{REMERCIEMENTS}
+
+Un M\'emoire de Stage d'Insertion Professionnelle est l'aboutissement d'un travail qui, au-del\`a des efforts personnels de celui qui l'entreprend, s'appuie sur une formation continue, des conseils, de la collaboration, de la patience, du soutien de plusieurs personnes et surtout du soutien permanent de l'\'Eternel Dieu tout puissant \`a qui je rends gr\^ace pour m'avoir accompagn\'e tout au long de ce fastidieux parcours. Qu'il me soit permis de remercier avec sinc\'erit\'e ceux qui ont contribu\'e d'une mani\`ere ou d'une autre \`a la r\'ealisation de ce travail. Mes remerciements vont aussi \`a l'endroit de :
+
+\begin{itemize}
+    \item \textbf{Dr TCHABONG Sammuel Raymond}, Superviseur de ce travail, qui malgr\'e ses nombreuses occupations a pu trouver du temps pour me soutenir et m'accompagner dans la r\'ealisation de mes travaux ;
+    \item \textbf{Ingr NGOUZON GUEFACK Vanelle}, Encadreur \`a qui je suis infiniment reconnaissant, malgr\'e ses nombreuses occupations a bien voulu encadrer ce travail et m'accorder de son temps ;
+    \item \textbf{Pr TCHOUMBOUGNANG Fran\c{c}ois}, Chef de D\'epartement de Transformation et Contr\^ole de Qualit\'e des Produits Halieutiques \`a l'ENSAHV, par ailleurs directeur adjoint de l'ENSAHV pour le travail abattu afin de mener \`a bien notre formation ;
+    \item \textbf{Pr TOMEDI EYANGO Minette \'epse TABI}, Directeur de l'ENSAHV de l'Universit\'e de Douala \`a Yabassi, pour tous les efforts qu'elle ne cesse de consentir afin de mettre \`a notre disposition tout le n\'ecessaire requis pour une formation de qualit\'e ;
+    \item Tout le \textbf{corps enseignant de l'ENSAHV} en particulier aux enseignants du D\'epartement de Transformation et Contr\^ole Qualit\'e des Produits Halieutiques pour leurs enseignements re\c{c}us au cours de notre formation, leurs appuis, leur disponibilit\'e et de nombreux conseils ;
+    \item Je remercie particuli\`erement mon \textbf{p\`ere} \textbf{SACK Samuel} pour le temps pass\'e \`a m'expliquer les bases du m\'etier d'Ing\'enieur ;
+    \item Tous mes camarades de stage en particulier \textbf{ISSIBA BIYONG Luther}, \textbf{KAMFEU Baruch}, \textbf{NTOUKEM Amazone}, pour l'entraide et encouragements ;
+    \item Je remercie mon fr\`ere \textbf{MBANGA Paul}, ainsi que les grandes familles \textbf{NTAMACK SACK,NTAMACK}, \textbf{HEGA YETNA}, \textbf{NOLLA}, \textbf{BINGONO} et \textbf{ONGBWA} pour leurs pri\`eres, encouragements, aides morales et financi\`eres ;
+    \item Tous mes camarades de la 13\ieme{} promotion de l'ISH en particulier pour leurs aides, pr\'esences et encouragements ;
+    \item \`A tous ceux qui de pr\`es ou de loin ont particip\'e \`a la r\'ealisation de ce travail.
+\end{itemize}
+
+\newpage
+\chapter*{LISTE PROTOCOLAIRE DES ENSEIGNANTS DE L'ÉCOLE NATIONALE SUPÉRIEURE
+D'AGRONOMIE D'HALIEUTIQUE ET DE MÉDECINE VÉTÉRINAIRE}
+\addcontentsline{toc}{chapter}{LISTE PROTOCOLAIRE DES PERSONNELS}
+
+\medskip
+\begin{center}
+\textbf{ANNÉE ACADÉMIQUE 2025 / 2026}
+\end{center}
+
+\medskip
+
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+
+\begin{longtable}{|c|p{4.5cm}|p{2.2cm}|p{5.5cm}|}
+\hline
+\textbf{N°} & \textbf{Noms et Prénoms} & \textbf{Grade} & \textbf{Fonctions} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{N°} & \textbf{Noms et Prénoms} & \textbf{Grade} & \textbf{Fonctions} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{4}{|c|}{\textbf{Département d'Aquaculture}} \\
+\hline
+1 & Pr TOMEDI EYANGO Minette épouse TABI ABODO & Pr H.E & 1\textsuperscript{er} Directeur de l'ENSAHV, Chef de Département d'Aquaculture, 1\textsuperscript{ère} Présidente du Conseil de Direction de la Ferme École de Ndoungué, Membre élu du Conseil Synodal Général de l'EEC et Chevalier de l'Ordre National de la Valeur. \\
+\hline
+2 & Pr NYADJEU Paulin & MC & Chef de Division des Affaires Académiques de la Recherche et de la Coopération \\
+\hline
+3 & Pr ZANGO Paul & MC & Directeur du Centre d'Aquaculture Tropicale de Bona'Anja Siga Bonjo \\
+\hline
+4 & Pr MUTLEN Melvin & MC & Chef de Service de la Formation Continue \\
+\hline
+5 & Pr FONKWA Georges & MC & Enseignant \\
+\hline
+6 & Pr YEMDJIE MANE Divine Doriane épouse KEUBOU & MC & Enseignante \\
+\hline
+7 & Pr NGOUANA TADJONG Ruben & MC & Enseignant \\
+\hline
+8 & Dr NDJUISSI TAMKO Arlette Noël épouse TCHAHA & CC & Chef de Bureau de la Recherche \\
+\hline
+9 & Dr ESSOME BANG Gabel & CC & Enseignant \\
+\hline
+10 & Dr KPOUMIE NSANGOU Amidou & CC & Enseignant \\
+\hline
+11 & Dr EYANGO TABI Théophile Ghislain Loïc & Ass & Enseignant \\
+\hline
+12 & Mme MEUSSE Lucienne & Ass & Enseignante \\
+\hline
+
+\hline
+\multicolumn{4}{|c|}{\textbf{Département de Gestion des Écosystèmes Aquatiques}} \\
+\hline
+16 & Pr EFOLE EWOUKEM Thomas & Pr & Chef de Département de Gestion des Écosystèmes Aquatiques \\
+\hline
+17 & Pr ONANA Fils Mamert & MC & Enseignant \\
+\hline
+18 & Pr TAMGNO Béranger & MC & Chef de Bureau de la Scolarité des Niveaux 3 \\
+\hline
+19 & Pr NYAMSI TCHATCHO Nectaire Lié & MC & Chef de Service des Stages et de l'Insertion Professionnelle \\
+\hline
+20 & Pr NWAMO Roland Didier & MC & Chef de Service des Diplômes et de la Certification \\
+\hline
+21 & Pr ESSOME KOUM Guillaume Léopold & MC & Chef du Centre de Documentation et des Archives \\
+\hline
+22 & Pr MVOGO NDONGO Pierre Armand & MC & Enseignant \\
+\hline
+25 & M. BINOUGA Dadié Lionel & Ass & Enseignant \\
+\hline
+
+\hline
+\multicolumn{4}{|c|}{\textbf{Département de Gestion des Pêches et des Écosystèmes Aquatiques}} \\
+\hline
+24 & Pr NACK Jacques & MC & Chef de Département de Gestion des Pêches \\
+\hline
+25 & Dr NCHEGANG Benjamin & CC & Enseignant \\
+\hline
+26 & Dr MBOCK NEMBA Audry Constant & Ass & Enseignant \\
+\hline
+27 & Dr TAIMANGA & CC & Enseignant \\
+\hline
+28 & Dr ELOUGOU NDINGA Marcelle Nathalie & CC & Enseignante \\
+\hline
+29 & Dr. KOTTE MAPOKO Ernest & CC & Enseignant \\
+\hline
+30 & Dr NGOUMTSOP Victor Herman & CC & Enseignant \\
+\hline
+31 & Dr KIPOH Esther & CC & Enseignante \\
+\hline
+32 & Dr DIKOUME MBONGO Adolphe Thierry & CC & Enseignant \\
+\hline
+33 & Dr NGUEGUIM Derrick Fabrice & CC & Enseignant \\
+\hline
+
+\hline
+\multicolumn{4}{|c|}{\textbf{Département d'Océanographie}} \\
+\hline
+36 & Pr BITJA NYOM Arnold Roger & MC & Chef de Département d'Océanographie \\
+\hline
+& Pr OBEN MBENG Lawrence & MC & Secrétaire permanent du Centre d'Aquaculture Tropicale de Bona'Anja Siga Bonjo \\
+\hline
+37 & Pr EBONJI SETH Rodrigue & MC & Chef de Cellule des Systèmes d'Information \\
+\hline
+38 & Pr MAMA Anselme Crépin & MC & Enseignant \\
+\hline
+39 & Pr ABESSOLO ONDOA Grégoire & MC & Enseignant \\
+\hline
+40 & Pr NANA Paul Alain & MC & Chef de Bureau des Diplômes \\
+\hline
+41 & Dr EBANGO NGANDO Narcisse & CC & Chef de Service de la Recherche et de la Coopération \\
+\hline
+42 & Dr AYISSI Isidore & CC & Enseignant \\
+\hline
+43 & Dr BESACK Félix & CC & Enseignant \\
+\hline
+
+\hline
+\multicolumn{4}{|c|}{\textbf{Département des Industries Agropastorales et Sylvo Halieutiques}} \\
+\hline
+45 & Pr TCHOUMBOUGNANG François & Pr H.E & Directeur Adjoint de l'ENSAHV et Chef de Département des Industries Agropastorales et Sylvo Halieutiques \\
+\hline
+46 & Pr FOKOM Raymond & MC & Enseignant \\
+\hline
+47 & Pr DEUTCHOUA DJITIEU Arlette Danelle & MC & Chef de Service de la Scolarité et des Statistiques \\
+\hline
+48 & Dr DJOPNANG DJIMBIE Justin & CC & Enseignant \\
+\hline
+49 & Dr NGOLONG NGEA Guillaume Legrand & CC & Enseignant \\
+\hline
+50 & Dr NGOUTANE MFOPA Alvine & CC & Chef de Service des Enseignements et de l'Évaluation \\
+\hline
+51 & Dr NGO MBACK Madeleine NINA Love & CC & Chef de Département des Sciences de Base \\
+\hline
+52 & Dr PAHANE MBIADA Majesté & CC & Enseignant \\
+\hline
+53 & Dr TCHABONG Sammuel Raymond & CC & Enseignant \\
+\hline
+54 & Dr DJEUACHI TCHUITCHEU Huguette Lesly & CC & Enseignante \\
+\hline
+55 & Dr NGO UM Thérèse Jacqueline & CC & Enseignante \\
+\hline
+56 & Dr TIWO TSAPLA Christelle & CC & Enseignante \\
+\hline
+59 & Dr NOUFEU TCHOULI Alice Barbara & Ass & Enseignante \\
+\hline
+
+\hline
+\multicolumn{4}{|c|}{\textbf{Département des Sciences de Base}} \\
+\hline
+60 & Dr NGO MBACK Madeleine NINA Love & CC & Chef de Département des Sciences de Base \\
+\hline
+61 & Pr TOGUE KAMGA Fulbert & MC & Chef de Bureau de la Scolarité des Niveau 1 \\
+\hline
+62 & Dr GAH-MUTI YEVALLA Silvanus & CC & Enseignant \\
+\hline
+63 & Dr NGOLONG NDJOCK Rosine La Belle & Ass & Enseignante \\
+\hline
+64 & Mme POUOMOGNE KAMTCHUING Laurence & Ass & Enseignante \\
+\hline
+64 & M. NANA KOUASSI Hervé Maradona & Ass & Enseignant \\
+\hline
+
+\end{longtable}
+
+\newpage
+
+% Cette sous-liste ouvre sa propre page : son intitulé est donc un titre de
+% premier niveau, à composer en 14 pt (\large) gras capitales, comme les
+% titres de chapitre. On sort d'abord du \small hérité de la liste précédente.
+\normalsize
+\begin{center}
+{\large \textbf{2 -- LISTE DES AUTRES ENSEIGNANTS AU TITRE DE L'ANNÉE ACADÉMIQUE 2025-2026}}
+\end{center}
+
+\medskip
+
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+
+\begin{longtable}{|c|p{5cm}|p{2.5cm}|p{4.5cm}|}
+\hline
+\textbf{N°} & \textbf{Noms et Prénoms} & \textbf{Grades} & \textbf{Fonctions} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{N°} & \textbf{Noms et Prénoms} & \textbf{Grades} & \textbf{Fonctions} \\
+\hline
+\endhead
+
+\hline
+1 & Pr MBANJI MBENA Étienne & MC & Enseignant Associé \\
+\hline
+2 & Pr BIDIASSE Honoré & Pr & Enseignant Associé \\
+\hline
+3 & Pr SAMEZA Modeste Lambert & Pr & Enseignant Associé \\
+\hline
+4 & Pr NDOUMBE BEROCK Isaac & MC & Enseignant Associé \\
+\hline
+5 & Pr NJOH KOME Ferdinand & MC & Enseignant Associé \\
+\hline
+6 & Pr MAKOMBU Judith Georgette & MC & Enseignant Associé \\
+\hline
+7 & Pr MESSANGA NYAMDING Charlemagne & Pr & Enseignant Associé \\
+\hline
+8 & Pr TIOGUE Claudine & MC & Enseignant Associé \\
+\hline
+9 & Pr TCHOUMBOUE Joseph & Pr H.E & Enseignant Associé \\
+\hline
+10 & Pr KENNE Martin & Pr & Enseignant Associé \\
+\hline
+11 & Dr BATAMBOCK Samuel & CC & Enseignant Associé \\
+\hline
+12 & Pr ZEBAZE TOGOUET Serges Hubert & Pr & Enseignant Associé \\
+\hline
+13 & Pr WOMENI Hilaire & Pr & Enseignant Associé \\
+\hline
+14 & Pr GOUADO Innocent & Pr H.E & Enseignant Associé \\
+\hline
+15 & Dr TCHAKONTE Siméon & CC & Enseignant Associé \\
+\hline
+16 & Pr BEKONO OHENA Sébastien & Pr & Enseignant Associé \\
+\hline
+17 & Dr DJUMYOM WAFO Guy Valère & CC & Enseignant Associé \\
+\hline
+18 & Pr NDONGO Barthélémy & MC & Enseignant Associé \\
+\hline
+19 & Dr NSAH-KO TCHOUMBOUE & CC & Enseignant Associé \\
+\hline
+20 & M. ENGOLA Dieudonné Arsène & Ass & Enseignant Associé \\
+\hline
+27 & M. KENGUEP Ébénézer & Pr & Enseignant Associé \\
+\hline
+29 & Pr ASSAKO René Joly & Pr H.E & Enseignant Associé \\
+\hline
+30 & Dr NSHAGALI BIRINGANINE Georges & CC & Enseignant Associé \\
+\hline
+31 & Dr DJUMYOM WAFO Valère & CC & Enseignant Associé \\
+\hline
+32 & Dr TCHAKONTE Siméon & CC & Enseignant Associé \\
+\hline
+33 & Pr KENNE Martin & Pr & Enseignant Associé \\
+\hline
+34 & Pr TAFFOUO Victor Désiré & Pr & Enseignant Associé \\
+\hline
+35 & Pr BIDIASSE Honoré & Pr & Enseignant Associé \\
+\hline
+36 & Pr NDONGO Barthélémy & MC & Enseignant Associé \\
+\hline
+37 & Ing NGOYO Nestor & Professionnel & Enseignant Associé \\
+\hline
+38 & M. TABODO MBARGA Olivier Dominique & Professionnel & Enseignant Associé \\
+\hline
+39 & M. NDOUMBE Jean Claude & Professionnel & Enseignant Associé \\
+\hline
+40 & M. MAMA MOUAMFON & Professionnel & Enseignant Associé \\
+\hline
+41 & M. NGAPOUT Henri & Professionnel & Enseignant Associé \\
+\hline
+42 & Dr TIENTCHEU Clément & Professionnel & Enseignant Associé \\
+\hline
+43 & M. ELAT & Professionnel & Enseignant Associé \\
+\hline
+44 & M. EYABI AYAI Georges & Professionnel & Enseignant Associé \\
+\hline
+45 & Mme ONGBAHETEN Mireille Louise & Professionnel & Enseignant Associé \\
+\hline
+46 & M. ABOUGA BODO Willy Karol & Professionnel & Enseignant Associé \\
+\hline
+47 & M. CHOUGONG TCHATCHOUANG Durane & Professionnel & Enseignant Associé \\
+\hline
+48 & M. MOOH Simon & Professionnel & Enseignant Associé \\
+\hline
+49 & M. OLINGA Joseph & Professionnel & Enseignant Associé \\
+\hline
+
+\end{longtable}
+\normalsize % Referme le \small de la liste protocolaire : tout le document repasse en 12 pt
+
+% On annule les 2 incréments du compteur table causés par les longtable ci-dessus
+% pour ne pas perturber la numérotation des vrais tableaux (Tableau I, II...)
+\addtocounter{table}{-2}
+
+\medskip
+\begin{center}
+\textbf{Légende :}
+\end{center}
+
+\begin{itemize}
+    \item Pr H.E : Professeur Hors Échelle
+    \item Pr : Professeur
+    \item MC : Maître de Conférences
+    \item Dr : Docteur
+    \item CC : Chargé de Cours
+    \item Ass : Assistant
+    \item M. : Monsieur
+    \item EEC : Église Évangélique du Cameroun
+\end{itemize}
+
+% ==============================================================================
+% AFFICHAGE DES LISTES (Tableaux, Figures, Photos, Annexes)
+% ==============================================================================
+% Ces commandes sont fournies par tocloft via \newlistof (dans configuration.tex).
+%
+% IMPORTANT : On utilise \listofphoto et \listofannexe (SANS 's' final)
+% car ce sont les commandes CRÉÉES PAR TOCLOFT (\newlistof{photo}{lop}{...}).
+%
+% À l'origine, newfloat créait \listofphotos et \listofannexes (AVEC 's' final),
+% mais on a délibérément utilisé tocloft pour le formatage des listes, donc
+% on appelle les versions tocloft (sans 's').
+% ==============================================================================
+
+\newpage
+\listoftables      % Liste des Tableaux (standard LaTeX)
+
+\newpage
+\listoffigures     % Liste des Figures (standard LaTeX)
+
+\newpage
+\listofphoto       % Liste des Photos — version tocloft (créée par \newlistof)
+                    % Commande équivalente à l'ancienne \listofphotos (newfloat)
+
+\newpage
+\listofannexe      % Liste des Annexes — version tocloft (créée par \newlistof)
+                     % Commande équivalente à l'ancienne \listofannexes (newfloat)
+
+\newpage
+\chapter*{LISTE DES ABRÉVIATIONS}
+\addcontentsline{toc}{chapter}{LISTE DES ABRÉVIATIONS}
+
+\noindent
+\begin{tabular}{@{}p{2.5cm} p{12.5cm}}
+    \textbf{ANOVA} & \textit{Analysis of Variance} (Analyse de la Variance) \\
+    \textbf{CEA} & \textit{Coconut Extract Agar} (Milieu gélosé à l'extrait de noix de coco) \\
+    \textbf{CMF} & Concentration Minimale Fongicide \\
+    \textbf{CMI} & Concentration Minimale Inhibitrice \\
+    \textbf{CPG-SM} & Chromatographie en Phase Gazeuse couplée à la Spectrométrie de Masse \\
+    \textbf{ENSAHV} & École Nationale Supérieure d'Agronomie, d'Halieutique et de Médecine Vétérinaire \\
+    \textbf{FCFA} & Franc de la Coopération Financière en Afrique Centrale \\
+    \textbf{HE} & Huile Essentielle \\
+    \textbf{HECG} & Huile Essentielle de Clou de Girofle \\
+    \textbf{INC} & Institut National de la Cartographie \\
+    \textbf{LANAVET} & Laboratoire National Vétérinaire \\
+    \textbf{LAVACOQ} & Laboratoire de Valorisation et de Contrôle Qualité des Produits Halieutiques \\
+    \textbf{MHE} & Masse de l'Huile Essentielle \\
+    \textbf{MVS} & Masse de la Matière Végétale Sèche \\
+    \textbf{PDA} & \textit{Potato Dextrose Agar} (Milieu gélosé pomme de terre dextrose) \\
+    \textbf{Rdt} & Rendement \\
+    \textbf{SD} & \textit{Standard Deviation} (Écart-Type) \\
+    \textbf{TR} & Temps de Rétention \\
+    \textbf{TRI} & Taux de Rentabilité Interne \\
+    \textbf{UV} & Ultraviolet \\
+\end{tabular}
+
+\newpage
+\chapter*{RÉSUMÉ}
+\addcontentsline{toc}{chapter}{RÉSUMÉ}
+
+Dans le but de réduire les pertes post-fumage et d'éliminer les risques sanitaires liés à la prolifération des moisissures toxinogènes sur les denrées halieutiques stockées, durant les mois de janvier à juillet 2026, un stage d'insertion professionnelle ayant pour but d'évaluer le potentiel antifongique et antiaflatoxinogène de l'huile essentielle de clou de girofle (\textit{Syzygium aromaticum}) sur le « Mbounga » (\textit{Ethmalosa fimbriata}) et de concevoir une unité de biopréservation a été effectué au Laboratoire de Valorisation et de Contrôle Qualité (LAVACOQ) de l'Université de Douala. Dans la première partie, trois espèces fongiques ont été isolées du poisson fumé commercialisé puis caractérisées : \textit{Aspergillus niger}, \textit{Aspergillus flavus} et \textit{Aspergillus ochraceus}. L'extraction par entraînement à la vapeur d'eau a permis d'obtenir une huile essentielle avec un rendement de 2,56~\%, dominée par l'eugénol (70,05~\%), l'acétate d'eugényle (11,30~\%) et le $\beta$-caryophyllène (8,40~\%). Les tests \textit{in vitro} ont révélé une activité inhibitrice significative, affichant des Concentrations Minimales Inhibitrices (CMI) comprises entre 192,0~ppm pour \textit{A. ochraceus} et 768,0~ppm pour \textit{A. flavus}. Sur gélose à l'extrait de noix de coco (CEA), cette huile a provoqué l'extinction totale du halo de fluorescence sous lumière ultraviolette à 365~nm à des doses sub-inhibitrices (CMI/4), confirmant l'inhibition complète de la synthèse d'aflatoxines. La seconde partie a consisté au montage d'un projet de création d'une entreprise de transformation et d'enrobage actif à Idenau (Région du Sud-Ouest), principal pôle national de débarquement et de fumage artisanal de cette espèce. Le procédé combine un four Chorkor réduisant la consommation de bois de 67~\% et un film protecteur à base de chitosane (2~\%) et d'huile essentielle de girofle (0,16~\%). Pour une capacité quotidienne de traitement de 50~kg de poisson frais (soit 34~kg de poisson fini par jour et 10,2~tonnes par an), l'investissement total a été fixé à 9~400~000~FCFA. L'évaluation financière a dégagé un chiffre d'affaires dès l'an~1 de 40~800~000~FCFA, un résultat net de 6~394~798~FCFA, un Taux de Rentabilité Interne de 82,2~\%, tout en créant 5~emplois directs et en assurant une durée de conservation de 60 à 90~jours à température ambiante.
+
+\noindent \textbf{Mots cl\'es :} \textit{Syzygium aromaticum}, \textit{Ethmalosa fimbriata}, \textit{Aspergillus}, « Mbounga » fumé, enrobage actif, four Chorkor.
+
+\newpage
+\chapter*{ABSTRACT}
+\addcontentsline{toc}{chapter}{ABSTRACT}
+
+With the aim of reducing post-smoking losses and eliminating health risks associated with toxigenic mold proliferation on stored fishery commodities, during the months of January to July 2026, an internship aimed at evaluating the antifungal and anti-aflatoxigenic potential of clove essential oil (\textit{Syzygium aromaticum}) on stored smoked ``Mbounga'' (\textit{Ethmalosa fimbriata}) and designing a biopreservation facility was carried out at the Laboratory of Valorization and Quality Control (LAVACOQ) of the University of Douala. In the first part, three fungal species were isolated from marketed smoked fish and identified: \textit{Aspergillus niger}, \textit{Aspergillus flavus}, and \textit{Aspergillus ochraceus}. Steam distillation yielded an essential oil with an extraction yield of 2.56\%, predominantly composed of eugenol (70.05\%), eugenyl acetate (11.30\%), and $\beta$-caryophyllene (8.40\%). In vitro assays demonstrated significant inhibitory activity, with Minimum Inhibitory Concentrations (MIC) ranging from 192.0~ppm for \textit{A. ochraceus} to 768.0~ppm for \textit{A. flavus}. On Coconut Extract Agar (CEA), this oil induced a total suppression of the fluorescent halo under 365~nm UV light at sub-inhibitory doses (MIC/4), confirming the complete inhibition of aflatoxin synthesis. The second part consisted in establishing a business plan for an active coating and smoking enterprise in Idenau (South-West Region), Cameroon's primary landing and artisanal smoking hub for this fish species. The process combines an improved Chorkor kiln reducing firewood consumption by 67\% with an active edible coating based on chitosan (2\%) and clove essential oil (0.16\%). Sized for a daily processing capacity of 50~kg of fresh fish (yielding 34~kg of finished product per day and 10.2 metric tons annually), the total initial investment was set at 9,400,000~FCFA. Financial analysis projected a first-year turnover of 40,800,000~FCFA, a net profit of 6,394,798~FCFA, an Internal Rate of Return of 82.2\%, creating 5~direct jobs and ensuring an ambient shelf-life extension of 60 to 90~days.
+
+\noindent \textbf{Keywords:} \textit{Syzygium aromaticum}, \textit{Ethmalosa fimbriata}, \textit{Aspergillus}, smoked ``Mbounga'', active coating, Chorkor kiln.

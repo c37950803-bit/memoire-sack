@@ -1,0 +1,340 @@
+% --- FICHIER DE CONFIGURATION GLOBALE DU MÉMOIRE ---
+
+% --- 1. LANGUE, POLICE ET ENCODAGE ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel} % Active les règles typographiques françaises
+\usepackage{newtxtext,newtxmath} % Police de base : Times New Roman (remplacement moderne de 'times' obsolète)
+
+% --- 2. MISE EN PAGE ET GÉOMÉTRIE ---
+\usepackage[margin=2.5cm]{geometry} % Marges de 2.5cm partout
+\usepackage{setspace}
+\setstretch{1.5} % Interligne 1,5 strict
+
+% --- PARAGRAPHES (règle : alinéa 0.75cm, 0pt avant / 6pt après) ---
+\setlength{\parindent}{0.75cm}
+\setlength{\parskip}{6pt}
+
+% --- 3. GESTION DE LA PAGINATION (EN BAS, AU CENTRE) ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{} % Efface tous les en-têtes et pieds de page
+\fancyfoot[C]{\thepage} % Numéro de page en bas et au centre
+\renewcommand{\headrulewidth}{0pt} % Supprime la ligne de l'en-tête
+\renewcommand{\footrulewidth}{0pt} % Supprime la ligne du pied de page
+
+% --- 4. STYLE DES TITRES (RÈGLE SPÉCIFIQUE) ---
+% \usepackage{titlesec}
+
+% Numérotation des chapitres en chiffres romains
+\renewcommand{\thechapter}{\Roman{chapter}}
+
+% Numérotation des sections avec numéro de chapitre (I.1, I.2, etc.)
+\renewcommand{\thesection}{\thechapter.\arabic{section}}
+
+% Alternative sans titlesec pour \'eviter le conflit avec \tableofcontents
+% Chapitres en majuscules et centr\'es
+\usepackage{etoolbox}
+\makeatletter
+% Red\'efinition compl\`ete de \@makechapterhead (chapitres num\'erot\'es)
+% pour appliquer : centrage, 14pt (\large), gras (\bfseries), majuscules (\MakeUppercase)
+% et SUR UNE SEULE LIGNE : "CHAPITRE X : TITRE DU CHAPITRE"
+\def\@makechapterhead#1{%
+  {\parindent \z@ \centering \normalfont
+    \ifnum \c@secnumdepth >\m@ne
+        \interlinepenalty\@M
+        \large\bfseries
+        \MakeUppercase{\@chapapp\space\thechapter}\space:\space\MakeUppercase{#1}%
+        \par\nobreak
+    \else
+        \interlinepenalty\@M
+        \large\bfseries \MakeUppercase{#1}\par\nobreak
+    \fi
+    \vskip 40\p@
+  }}
+
+% Red\'efinition compl\`ete de \@makeschapterhead (chapitres non num\'erot\'es : Introduction, Conclusion...)
+% pour appliquer : centrage, 14pt (\large), gras (\bfseries), majuscules (\MakeUppercase)
+\def\@makeschapterhead#1{%
+  {\parindent \z@ \centering
+    \normalfont
+    \interlinepenalty\@M
+    \large \bfseries \MakeUppercase{#1}\par\nobreak
+    \vskip 40\p@
+  }}
+\makeatother
+
+% Sections en gras
+\usepackage{sectsty}
+\sectionfont{\normalsize\bfseries}
+\subsectionfont{\normalsize\bfseries}
+\subsubsectionfont{\normalsize\bfseries}
+
+% Numérotation profonde jusqu'au \paragraph (niveau 4)
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{4}
+
+% Styliser \paragraph en titre bloc (non run-in)
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {2.25ex \@plus1ex \@minus.2ex}%
+  {1em \@plus.2em}%
+  {\normalfont\normalsize\bfseries}}
+\makeatother
+
+% Assurer l'alignement justifié pour tout le document
+\usepackage{ragged2e}
+\justifying
+
+% --- 5. GESTION DES IMAGES, LÉGENDES ET FLOTTANTS ---
+\usepackage{graphicx}
+
+% ===== MODE DRAFT (images seulement) =====
+% Décommentez la ligne ci-dessous pour activer le mode brouillon (affiche des
+% cadres vides à la place des images). Re-commentez-la pour revenir à la normale.
+% ==========================================
+%\setkeys{Gin}{draft=true}
+
+\usepackage{float}
+\usepackage{caption}
+
+% Configuration ultra robuste des légendes de tableaux (au-dessus)
+\DeclareCaptionStyle{topcaption}{
+  position=top,
+  justification=centering
+}
+\captionsetup[table]{style=topcaption, labelsep=period, labelfont=bf}
+
+% ==============================================================================
+% SECTION 6 : CRÉATION DES FLOTTANTS PERSONNALISÉS (PHOTO, ANNEXE) ET LEURS LISTES
+% ==============================================================================
+% ATTENTION — L'ORDRE CI-DESSOUS EST CRUCIAL. NE PAS MODIFIER.
+%
+% Principe général :
+%   tocloft (via \newlistof) définit la MISE EN FORME des listes (préfixes "Photo :"...)
+%   newfloat (via \DeclareFloatingEnvironment) définit les ENVIRONNEMENTS flottants
+%   tocloft DOIT passer AVANT newfloat pour que les commandes de formatage existent.
+%
+% Ordre imposé :  tocloft → \newlistof → newfloat → \DeclareFloatingEnvironment
+% ==============================================================================
+
+% ---- ÉTAPE 1 : CHARGER TOCLOFT ----
+% tocloft = package de personnalisation des listes (Table des matières, Listes des figures, etc.)
+% Il fournit \newlistof qui crée les commandes internes de formatage.
+\usepackage{tocloft}
+
+% ---- ÉTAPE 2 : ENREGISTRER LES LISTES DANS TOCLOFT (AVANT newfloat) ----
+% \newlistof{<nom>}{<extension>}{<titre>}
+%   - <nom>      = nom utilisé pour les commandes : \cft<NOM>presnum, \listof<NOM>, \l@<NOM>
+%   - <extension> = extension du fichier .aux (lop = List Of Photos, loa = List Of Annexes)
+%   - <titre>    = titre affiché en haut de la liste
+%
+% Ce que fait \newlistof :
+%   1. Crée \l@photo et \l@annexe    → commandes de lecture des fichiers .lop/.loa
+%   2. Crée \listofphoto / \listofannexe → commandes pour AFFICHER les listes
+%   3. Crée \cftphotopresnum / \cftphotonumwidth → commandes de FORMATAGE (préfixes, largeur)
+%      (idem pour annexe : \cftannexepresnum, \cftannexenumwidth)
+%   4. Crée les compteurs internes (c@lopdepth, c@loadepth)
+%
+% Convention de nommage (source : tocloft.sty) :
+%   - préfixe, largeur, police des ENTRÉES  -> nom du flottant : \cftphotopresnum
+%   - police du TITRE de la liste           -> extension     : \cftloptitlefont
+%   - commande d'affichage                  -> nom du flottant : \listofphoto
+% ==============================================================================
+\newlistof{photo}{lop}{Liste des Photos}
+\newlistof{annexe}{loa}{Liste des Annexes}
+
+% ---- ÉTAPE 3 : CHARGER NEWFLOAT ----
+% newfloat = package qui permet de créer des environnements flottants personnalisés
+% (comme \begin{photo}...\end{photo} avec légende \caption{...}).
+% newfloat est chargé APRÈS tocloft, donc il voit que \l@photo, \listofphoto, etc.
+% existent déjà et les CONSERVE (ne les écrase pas).
+\usepackage{newfloat}
+
+% ---- ÉTAPE 4 : DÉCLARER LES ENVIRONNEMENTS FLOTTANTS ----
+% \DeclareFloatingEnvironment crée l'environnement \begin{photo}...\end{photo}.
+% Puisque newfloat voit que \l@photo et \listofphoto existent DÉJÀ (créés par
+% \newlistof à l'étape 2), il les garde et ne les redéfinit PAS.
+% C'est ce qui permet à tocloft de contrôler le formatage des listes.
+% ==============================================================================
+
+% --- ENVIRONNEMENT PHOTO ---
+% Paramètres :
+%   fileext=lop   → les entrées sont écrites dans le fichier .lop (List Of Photos)
+%   listname=...  → titre de la liste (optionnel, car \newlistof l'a déjà défini)
+%   name=Photo    → préfixe des légendes : "Photo 1", "Photo 2", etc.
+%   placement=htbp→ positions autorisées : here, top, bottom, page
+% ==============================================================================
+\DeclareFloatingEnvironment[
+  fileext=lop,
+  listname={Liste des Photos},
+  name={Photo},
+  placement=htbp
+]{photo}
+
+% Les photos sont numérotées sans le numéro de chapitre (Photo 1, Photo 2...)
+% et non (Photo I.1, Photo I.2...)
+\counterwithout{photo}{chapter}
+
+% Les figures aussi sont numérotées sans chapitre (Figure 1, Figure 2...)
+\counterwithout{figure}{chapter}
+
+% Les tableaux aussi, mais en chiffres romains (Tableau I, Tableau II...)
+\counterwithout{table}{chapter}
+\renewcommand{\thetable}{\Roman{table}}
+
+% --- ENVIRONNEMENT ANNEXE ---
+% Même principe que photo, mais avec extension .loa et nom "Annexe"
+% ==============================================================================
+\DeclareFloatingEnvironment[fileext=loa, listname={Liste des Annexes}, name=Annexe, placement=htbp]{annexe}
+
+% Annexes numérotées en romain majuscule (Annexe I, Annexe II...) sans chapitre
+\counterwithout{annexe}{chapter}
+\renewcommand{\theannexe}{\Roman{annexe}}
+
+% --- 7. TRADUCTION ET RENOMMAGE POUR LE FRANÇAIS ---
+\addto\captionsfrench{
+  \renewcommand{\listfigurename}{Liste des Figures}
+  \renewcommand{\listtablename}{Liste des Tableaux}
+  \renewcommand{\tablename}{Tableau}
+  \renewcommand{\figurename}{Figure}
+  \renewcommand{\contentsname}{Table des Matières}
+  \renewcommand{\bibname}{Références Bibliographiques}
+}
+
+% ==============================================================================
+% SECTION 8 : FORMATAGE DES LISTES AVEC TOCLOFT (PRÉFIXES, LARGEURS)
+% ==============================================================================
+% tocloft a déjà été chargé en section 6 (obligatoire pour que \newlistof
+% fonctionne avant newfloat). On configure ici l'apparence des listes.
+%
+% Les commandes sont déjà DÉFINIES (par \newlistof), on utilise donc
+% \renewcommand et \setlength (pas \newcommand / \newlength).
+% ==============================================================================
+
+% --- TIKZ POUR LES SCHÉMAS ---
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\usepackage{booktabs} % Pour de beaux tableaux (lignes horizontales dans les tableaux)
+\usepackage{longtable} % Pour les tableaux multi-pages
+\usepackage{array}      % Extensions pour les colonnes de tableaux
+\usepackage{multirow}   % Fusionner des lignes dans les tableaux
+\usepackage{pdflscape}  % Pages en mode paysage (Plan de masse, Cadre logique)
+
+% --- PRINCIPE GÉNÉRAL DES COMMANDES TOCLOFT ---
+% \cft<TYPE>presnum = préfixe affiché AVANT le numéro dans la liste
+%   Exemple : \cftfigpresnum = "Figure~" → la liste affiche "Figure 1. Texte"
+%
+% \cft<TYPE>numwidth = largeur réservée pour (préfixe + numéro)
+%   Si trop petit, le texte empiète sur la ligne suivante.
+%   Si trop grand, il y a un blanc entre le numéro et le texte.
+%
+% Types disponibles :
+%   tab  → Tableaux      (Liste des Tableaux)
+%   fig  → Figures        (Liste des Figures)
+%   photo → Photos         (Liste des Photos) — créé par \newlistof{photo}{lop}{...}
+%   annexe → Annexes       (Liste des Annexes) — créé par \newlistof{annexe}{loa}{...}
+%
+% Le ~ après "Tableau ", "Figure ", etc. est un espace insécable (empêche
+% le préfixe et le numéro d'être séparés sur deux lignes).
+% ==============================================================================
+
+% ---- LISTE DES TABLEAUX ----
+% Affiche "Tableau I" (chiffres romains) devant chaque entrée
+\renewcommand{\cfttabpresnum}{Tableau~}
+\setlength{\cfttabnumwidth}{5em}
+
+% ---- LISTE DES FIGURES ----
+% Affiche "Figure 1" devant chaque entrée
+\renewcommand{\cftfigpresnum}{Figure~}
+\setlength{\cftfignumwidth}{5em}
+
+% ---- LISTE DES PHOTOS ----
+% Affiche "Photo 1" devant chaque entrée
+% Ces commandes sont créées par \newlistof{photo}{lop}{...} en section 6
+% (les commandes de PRÉFIXE/numéro utilisent le NOM du flottant : \cftphoto...)
+\renewcommand{\cftphotopresnum}{Photo~}
+\setlength{\cftphotonumwidth}{5em}
+
+% ---- LISTE DES ANNEXES ----
+% Affiche "Annexe I" (chiffres romains) devant chaque entrée
+% Ces commandes sont créées par \newlistof{annexe}{loa}{...} en section 6
+\renewcommand{\cftannexepresnum}{Annexe~}
+\setlength{\cftannexenumwidth}{5em}
+
+% ---- TITRES DES LISTES (TABLE DES MATIÈRES, TABLEAUX, FIGURES, PHOTOS, ANNEXES) ----
+% Valeurs par défaut de tocloft : \Large (17,3 pt) pour la TdM et les listes
+% des tableaux/figures, mais \Huge (25 pt) pour les listes créées par \newlistof
+% (photos, annexes). Ces titres sortaient donc plus gros que les titres de
+% chapitre (14,4 pt = \large). On les aligne tous sur 14,4 pt.
+\renewcommand{\cfttoctitlefont}{\large\bfseries}
+\renewcommand{\cftlottitlefont}{\large\bfseries}   % liste des tableaux
+\renewcommand{\cftloftitlefont}{\large\bfseries}   % liste des figures
+% ATTENTION AUX NOMS : pour les TITRES de listes créées par \newlistof, tocloft
+% nomme la commande d'après l'EXTENSION, pas d'après le flottant :
+%   \newlistof{photo}{lop}{...}  ->  \cftloptitlefont   (et NON \cftphototitlefont)
+%   \newlistof{annexe}{loa}{...} ->  \cftloatitlefont   (et NON \cftannexetitlefont)
+% Voir tocloft.sty : \@namedef{@cftmake#3title} utilise \@nameuse{cft#3titlefont}
+% où #3 est l'extension. Le défaut de \newlistof est \normalfont\Huge\bfseries
+% (25 pt sur une base 12 pt), d'où des titres de listes bien plus gros que
+% les titres de chapitre. On les ramène à \large (14,4 pt).
+\renewcommand{\cftloptitlefont}{\large\bfseries}  % liste des photos
+\renewcommand{\cftloatitlefont}{\large\bfseries}  % liste des annexes
+\makeatletter
+% Entrées de niveau \part dans la TdM (« PARTIE II : PROJET PROFESSIONNEL ») :
+% on fige leur corps à \large (14,4 pt = taille des titres de chapitre) au lieu
+% de dépendre du réglage par défaut de tocloft / de la classe.
+\@ifundefined{cftpartfont}{}{\renewcommand{\cftpartfont}{\large\bfseries}}
+\@ifundefined{cftpartpagefont}{}{\renewcommand{\cftpartpagefont}{\large\bfseries}}
+\makeatother
+
+% --- AUTRES PACKAGES ---
+\usepackage[hidelinks]{hyperref} % Pour des liens PDF cliquables (table des matières, références)
+\usepackage{pdfpages} % Pour intégrer des PDF externes (tableaux 1.pdf, 2.pdf)
+
+% ==============================================================================
+% VERROU FINAL : TITRES DE CHAPITRE EN MAJUSCULES 14 pt + MARGE DE 2,5 cm EN HAUT
+% ------------------------------------------------------------------------------
+% Les packages chargés ci-dessus (sectsty, tocloft, hyperref...) peuvent réécrire
+% \@makechapterhead / \@makeschapterhead lors de leur chargement et ramener la
+% version du noyau LaTeX : \vspace*{50\p@} + \huge, SANS \MakeUppercase.
+% Symptômes : titres de chapitre en bas de casse + 1,76 cm de blanc au-dessus
+% (soit 4,26 cm au lieu de 2,5 cm du bord supérieur).
+% On re-déclare donc nos macros le DERNIER, au début du document : ce hook est
+% exécuté APRÈS ceux de tous les packages, quel que soit le coupable.
+% ==============================================================================
+\makeatletter
+% Les bonnes macros de titre, définies ici (définition normale au préambule)
+% Titre de chapitre SUR UNE SEULE LIGNE : "CHAPITRE X : TITRE DU CHAPITRE"
+% (num\'erotation inchang\'ee : \thechapter reste \Roman{chapter})
+\def\buffy@chapterhead#1{%
+  {\parindent \z@ \centering \normalfont
+    \ifnum \c@secnumdepth >\m@ne
+        \interlinepenalty\@M
+        \large\bfseries
+        \MakeUppercase{\@chapapp\space\thechapter}\space:\space\MakeUppercase{#1}%
+        \par\nobreak
+    \else
+        \interlinepenalty\@M
+        \large\bfseries \MakeUppercase{#1}\par\nobreak
+    \fi
+    \vskip 40\p@
+  }}
+\def\buffy@schapterhead#1{%
+  {\parindent \z@ \centering
+    \normalfont
+    \interlinepenalty\@M
+    \large \bfseries \MakeUppercase{#1}\par\nobreak
+    \vskip 40\p@
+  }}
+% Le verrou : on réactive ces macros au DÉBUT du document, donc APRÈS les
+% hooks \AtBeginDocument de tous les packages (sectsty, tocloft, hyperref...)
+\AtBeginDocument{%
+  \let\@makechapterhead\buffy@chapterhead
+  \let\@makeschapterhead\buffy@schapterhead
+}
+\makeatother
+
